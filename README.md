@@ -1,6 +1,8 @@
+<a id="top"></a>
+
 <div align="center">
 
-<img src="assets/logo.svg" alt="Airman Mode" width="96" height="96" />
+<img src="assets/banner.jpg" alt="A white-and-blue robot with fan wings gives a thumbs-up from a desk with a laptop and coffee, in a wooden café overlooking a forest" width="100%" />
 
 # Airman Mode
 
@@ -12,28 +14,54 @@ Plan it, build it, fix it, and prove it, with any coding agent that speaks Agent
 <img src="assets/badges/tool-neutral.svg" alt="Tool-neutral" />
 <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: Apache 2.0" /></a>
 
-[Getting started](#getting-started) · [Commands](#commands) · [Skills](#skills) · [Credits](#credits)
+[Getting started](#getting-started) · [How it works](#how-it-works) · [Commands](#commands) · [Skills](#skills) · [Docs](#documentation)
 
 </div>
 
----
+<br />
 
-| Document | Read it when |
-| --- | --- |
-| [Concepts](docs/concepts.md) | You want the mental model: commands, skills, and the work folder |
-| [Repo setup](docs/setup.md) | You want to know what `/setup-airman` asks and writes |
-| [Commands](#commands) | You want what each command does, and the skills it runs in order |
-| [Skills](#skills) | You want to run one skill, or see what a command uses |
-| [Tool guides](docs/harness/README.md) | You use Claude Code, Codex, Cursor, T3 Code, Antigravity, or Kiro |
-| [Writing skills](docs/authoring.md) | You're adding or changing a skill |
-| [Design decisions](docs/design.md) | You wonder why it works this way, or what's next |
-| [Credits](docs/credits.md) | You want to know what came from Matt Pocock and poteto |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🧭 Workflows, not prompts
+
+Type one command and it runs a fixed chain of skills: interview, spec, tickets, test-first build, review. You describe the task in plain words.
+
+</td>
+<td width="50%" valign="top">
+
+### ✅ Proof over claims
+
+A bug fix starts with a check that fails on the bug. Every commit runs the repo's checks, and review happens in a fresh context.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📁 State lives in files
+
+Specs, tickets, and maps are markdown in `docs/work/`, committed with the code. Any tool and any session can pick the work up.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔌 Tool-neutral
+
+Skills never name a specific tool. Use them in Claude Code, Codex, Cursor, OpenCode, T3 Code, Antigravity, or Kiro.
+
+</td>
+</tr>
+</table>
 
 ## Getting started
 
 You need Node.js (for `npx`), a git repository, and an agent that supports [Agent Skills](https://agentskills.io).
 
-**1. Install** every skill globally, and pick your agents when asked:
+### 1. Install
+
+Install every skill globally, and pick your agents when asked:
 
 ```bash
 npx skills add mrizkiaiman/airman-mode --skill '*' --global
@@ -48,7 +76,9 @@ npx skills add mrizkiaiman/airman-mode --skill '*' --global -a claude-code -a co
 > [!TIP]
 > Install all skills, not just the commands. Commands call other skills by name.
 
-**2. Set up each repo** once. Open your agent in the project and run:
+### 2. Set up each repo once
+
+Open your agent in the project and run:
 
 ```text
 /setup-airman
@@ -56,7 +86,42 @@ npx skills add mrizkiaiman/airman-mode --skill '*' --global -a claude-code -a co
 
 It reads the repo, asks where tickets live and how to test and run the app, then writes `docs/agents/` and a short block in `AGENTS.md`. See [Repo setup](docs/setup.md).
 
-**3. Keep it current** with `npx skills update`. To remove one skill, run `npx skills remove <name> --global`.
+### 3. Keep it current
+
+```bash
+npx skills update
+```
+
+To remove one skill, run `npx skills remove <name> --global`.
+
+## How it works
+
+Pick the command that matches where you are. Small work ends in verified commits. Large work ends in a spec and tickets, which the `implement` skill then builds.
+
+```mermaid
+flowchart LR
+    idea([Idea]) --> newapp["/new-app"]
+    idea --> feature["/new-feature"]
+    bug([Bug]) --> fixbug["/fix-bug"]
+    page([Dated page]) --> revamp["/revamp-page"]
+    newapp --> tickets[("docs/work/<br/>spec + tickets")]
+    feature -- large --> tickets
+    feature -- small --> done([Verified commits])
+    tickets --> implement["implement skill"]
+    implement --> done
+    revamp -- large --> tickets
+    revamp -- small --> done
+    fixbug --> done
+
+    classDef cmd fill:#4f46e5,stroke:#4338ca,color:#ffffff
+    classDef state fill:#f59e0b,stroke:#d97706,color:#1f2937
+    classDef finish fill:#16a34a,stroke:#15803d,color:#ffffff
+    class newapp,feature,fixbug,revamp,implement cmd
+    class tickets state
+    class done finish
+```
+
+The mental model, the work folder, and the git rules are in [Concepts](docs/concepts.md).
 
 ## Commands
 
@@ -69,13 +134,16 @@ Type a command, then describe the task in plain words, for example `/fix-bug che
 | [`/new-app`](docs/commands/new-app.md) | <ul><li>Turns an idea into a map of open decisions</li><li>Settles one decision per session</li><li>Adds test, lint, and CI</li><li>Writes the spec and tickets for the first slice</li></ul> | `setup-airman` → `wayfinder` → `grilling` / `prototype` / `research` per decision → `to-spec` → `to-tickets` |
 | [`/revamp-page`](docs/commands/revamp-page.md) | <ul><li>Redesigns an existing page without losing what it does</li><li>Records before screenshots and a behavior inventory, then locks it in tests</li><li>Picks a direction from three variants or your design</li><li>Small: builds, compares after screenshots, gets a review. Large: spec and tickets</li></ul> | `tdd` → `grilling` → `ui-ux-pro-max` + `prototype` → **Small:** `shadcn` → `code-review` + `ui-ux-pro-max`<br />**Large:** `to-spec` → `to-tickets` |
 
-When a command writes tickets, build them with the `implement` skill: `/implement docs/work/<slug>`.
+> [!NOTE]
+> When a command writes tickets, build them with the `implement` skill: `/implement docs/work/<slug>`.
 
 ## Skills
 
-Skills do one job each. Commands call them for you, and you can also run any of them on their own by name, for example `/tdd` or `/investigate`.
+Skills do one job each. Commands call them for you, and you can also run any of them on their own by name, for example `/tdd` or `/investigate`. Open a group to see what each skill does.
 
-### Planning
+<details>
+<summary><b>🗺️ Planning</b> · <code>grilling</code> <code>to-spec</code> <code>to-tickets</code> <code>wayfinder</code> <code>domain-modeling</code> <code>prototype</code> <code>research</code></summary>
+<br />
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
@@ -87,7 +155,11 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 | `prototype` | <ul><li>Builds throwaway code to answer one design question</li><li>A logic demo for a state model, or switchable UI variants</li><li>Keeps the decision, not the code</li></ul> | `/new-app`, `/revamp-page` |
 | `research` | <ul><li>Reads primary sources: official docs, source code, specs</li><li>Runs in the background</li><li>Saves cited findings to a markdown file</li></ul> | `/new-app` |
 
-### Building
+</details>
+
+<details>
+<summary><b>🛠️ Building</b> · <code>implement</code> <code>tdd</code> <code>diagnosing-bugs</code> <code>investigate</code> <code>code-review</code> <code>codebase-design</code> <code>improve-codebase-architecture</code></summary>
+<br />
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
@@ -99,7 +171,11 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 | `codebase-design` | <ul><li>Shared vocabulary for designing modules</li><li>Depth, interfaces, seams, and adapters</li><li>Used when the shape of the code is in question</li></ul> | `tdd`, `improve-codebase-architecture` |
 | `improve-codebase-architecture` | <ul><li>Finds shallow modules worth deepening</li><li>Shows them in an HTML report</li><li>Talks you through the one you pick</li></ul> | On its own |
 
-### Sessions
+</details>
+
+<details>
+<summary><b>🔁 Sessions</b> · <code>setup-airman</code> <code>handoff</code> <code>retro</code></summary>
+<br />
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
@@ -107,7 +183,11 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 | `handoff` | <ul><li>Prints a copy-paste summary of the session in the chat</li><li>Goal, state, decisions, open questions, and next step</li><li>Paste it as the first message of the next session</li></ul> | On its own |
 | `retro` | <ul><li>Reviews a finished session</li><li>Suggests fixes to the agent's environment, not the prompt</li><li>Prefers checks that enforce themselves over written rules</li></ul> | On its own |
 
-### Extras
+</details>
+
+<details>
+<summary><b>✨ Extras</b> · <code>grill-me</code> <code>unslop</code> <code>teach</code> <code>shadcn</code> <code>ui-ux-pro-max</code> <code>no-use-effect</code></summary>
+<br />
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
@@ -118,6 +198,21 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 | `ui-ux-pro-max` | <ul><li>Searchable design database: styles, palettes, font pairings, UX rules</li><li>Used to plan and review interfaces</li></ul> | `/revamp-page` |
 | `no-use-effect` | <ul><li>Replaces direct `useEffect` in React</li><li>Uses derived state, event handlers, `useMemo`, or a data library instead</li></ul> | `/revamp-page` |
 
+</details>
+
+## Documentation
+
+| Document | Read it when |
+| --- | --- |
+| [Concepts](docs/concepts.md) | You want the mental model: commands, skills, and the work folder |
+| [Repo setup](docs/setup.md) | You want to know what `/setup-airman` asks and writes |
+| [Commands](#commands) | You want what each command does, and the skills it runs in order |
+| [Skills](#skills) | You want to run one skill, or see what a command uses |
+| [Tool guides](docs/harness/README.md) | You use Claude Code, Codex, Cursor, T3 Code, Antigravity, or Kiro |
+| [Writing skills](docs/authoring.md) | You're adding or changing a skill |
+| [Design decisions](docs/design.md) | You wonder why it works this way, or what's next |
+| [Credits](docs/credits.md) | You want to know what came from Matt Pocock and poteto |
+
 ## Credits
 
 Built on the work of **[Matt Pocock](https://github.com/mattpocock/skills)** and **[poteto](https://github.com/cursor/plugins/tree/main/pstack)**. Most skills are adapted from theirs, and each names its source. See [Credits](docs/credits.md).
@@ -125,3 +220,13 @@ Built on the work of **[Matt Pocock](https://github.com/mattpocock/skills)** and
 ## License
 
 [Apache 2.0](LICENSE)
+
+---
+
+<div align="center">
+
+<img src="assets/logo.svg" alt="Airman Mode logo" width="48" height="48" />
+
+<sub>Airman Mode · <a href="#top">Back to top ↑</a></sub>
+
+</div>
