@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="assets/banner.jpg" alt="A white-and-blue robot with fan wings gives a thumbs-up from a desk with a laptop and coffee, in a wooden café overlooking a forest" width="100%" />
+<img src="assets/banner.jpg" alt="The Airman Mode hero, a blue-and-silver armored figure with fan-propeller wings, sits on a cliff edge watching the sunrise over a sea of clouds" width="100%" />
 
 # Airman Mode
 
