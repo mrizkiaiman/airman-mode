@@ -186,7 +186,7 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 </details>
 
 <details>
-<summary><b>✨ Extras</b> · <code>grill-me</code> <code>unslop</code> <code>teach</code> <code>shadcn</code> <code>ui-ux-pro-max</code> <code>no-use-effect</code></summary>
+<summary><b>✨ Extras</b> · <code>grill-me</code> <code>unslop</code> <code>teach</code> <code>elaborate</code> <code>shadcn</code> <code>ui-ux-pro-max</code> <code>no-use-effect</code></summary>
 <br />
 
 | Skill | What it does | Used by |
@@ -194,6 +194,7 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 | `grill-me` | <ul><li>Starts `grilling` on its own</li><li>For an interview without a command around it</li></ul> | On its own |
 | `unslop` | <ul><li>Removes AI-sounding patterns from writing</li><li>Restores a human voice</li></ul> | On its own |
 | `teach` | <ul><li>Teaches a topic across sessions</li><li>Keeps a mission, lessons, references, and progress records</li></ul> | On its own |
+| `elaborate` | <ul><li>Breaks down articles, X/Threads posts, PDFs, or screenshots</li><li>Outputs structured Indonesian summaries with adaptive tables</li></ul> | On its own |
 | `shadcn` | <ul><li>Adds, searches, and fixes shadcn/ui components</li><li>Styles and composes components and registries</li></ul> | `/revamp-page` |
 | `ui-ux-pro-max` | <ul><li>Searchable design database: styles, palettes, font pairings, UX rules</li><li>Used to plan and review interfaces</li></ul> | `/revamp-page` |
 | `no-use-effect` | <ul><li>Replaces direct `useEffect` in React</li><li>Uses derived state, event handlers, `useMemo`, or a data library instead</li></ul> | `/revamp-page` |

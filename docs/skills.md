@@ -8,7 +8,7 @@ Skills do one job each. [Commands](../README.md#commands) chain them into workfl
 | [Planning](#planning) | `grilling`, `grill-me`, `to-spec`, `to-tickets`, `wayfinder`, `domain-modeling`, `prototype`, `research` |
 | [Building](#building) | `implement`, `tdd`, `diagnosing-bugs`, `investigate`, `code-review`, `improve-codebase-architecture`, `codebase-design` |
 | [Sessions](#sessions) | `handoff`, `retro` |
-| [Writing and learning](#writing-and-learning) | `unslop`, `teach` |
+| [Writing and learning](#writing-and-learning) | `unslop`, `teach`, `elaborate` |
 | [Frontend](#frontend) | `shadcn`, `ui-ux-pro-max`, `no-use-effect` |
 
 ## Which command uses which skill
@@ -166,6 +166,12 @@ Removes signs of AI writing and restores a human voice.
 Teaches a topic over several sessions, with a mission, lessons, references, and records of what you learned.
 
 **Use when** you want to understand something, not just get it summarized · **Source** [Matt Pocock](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach)
+
+### elaborate
+
+Reads and breaks down articles, Twitter/X threads, Threads posts, raw text, PDFs, or screenshots into structured Indonesian summaries (bullet points and adaptive tables).
+
+**Use when** you want a fast or deep Indonesian summary (`singkat`, `balanced`, or `deep`) of an article or thread without losing key numbers or arguments
 
 ## Frontend
 
