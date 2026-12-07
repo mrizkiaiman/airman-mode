@@ -44,7 +44,7 @@ flowchart TD
 
 ### 1. Read repo config
 
-It reads `docs/agents/` and `GLOSSARY.md`. If a file it needs is missing, it asks you to run [`/setup-airman`](../setup.md).
+It reads `docs/agents/` and `GLOSSARY.md`, including `lessons.md` and, when the feature has UI or copy, `taste.md`. If a file it needs is missing, it asks you to run [`/setup-airman`](../setup.md).
 
 ### 2. Size the work
 
@@ -68,6 +68,8 @@ Otherwise it is **large**. The command states its verdict and the reason in one 
 
 **e. Review.** `code-review` checks the diff in a fresh context against the repo's standards and your request. It fixes the findings it accepts, then commits in small units.
 
+**f. Remember.** `repo-memory` proposes lessons and taste entries from the session and writes only the ones you approve.
+
 ### 4. Large path
 
 **a. Grill.** `grilling` interviews you in rounds until you share an understanding. Each question comes with a recommended answer. If new terms or hard-to-reverse decisions come up, `domain-modeling` records them in `GLOSSARY.md` and ADRs.
@@ -76,7 +78,9 @@ Otherwise it is **large**. The command states its verdict and the reason in one 
 
 **c. Split into tickets.** `to-tickets` breaks the spec into thin end-to-end slices in `docs/work/<slug>/issues/`. Each slice declares which tickets block it.
 
-**d. Stop.** You read the tickets. When they look right, build them with the [`implement`](../skills.md#implement) skill: `/implement docs/work/<slug>`.
+**d. Remember.** `repo-memory` proposes entries for constraints or rejected options that came up in grilling and aren't ADRs. It writes only the ones you approve.
+
+**e. Stop.** You read the tickets. When they look right, build them with the [`implement`](../skills.md#implement) skill: `/implement docs/work/<slug>`.
 
 ## What it writes
 
@@ -85,6 +89,7 @@ Otherwise it is **large**. The command states its verdict and the reason in one 
 | A branch with small commits | ✅ | — |
 | `docs/work/<slug>/spec.md` | — | ✅ |
 | `docs/work/<slug>/issues/NN-*.md` | — | ✅ |
+| Approved entries in `docs/agents/lessons.md` and `taste.md` | ✅ | ✅ |
 
 ## Where it stops
 
@@ -102,6 +107,7 @@ Otherwise it is **large**. The command states its verdict and the reason in one 
 | Large: grill | [`grilling`](../skills.md#grilling), [`domain-modeling`](../skills.md#domain-modeling) |
 | Large: spec | [`to-spec`](../skills.md#to-spec) |
 | Large: tickets | [`to-tickets`](../skills.md#to-tickets) |
+| Both: remember | [`repo-memory`](../skills.md#repo-memory) |
 
 ## What you get back
 

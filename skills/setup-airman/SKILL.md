@@ -11,6 +11,7 @@ Write the per-repo config that Airman Mode commands read:
 - **Issue tracker**: where specs and tickets live. Local markdown in `docs/work/` by default.
 - **Glossary and decisions**: where `GLOSSARY.md` and ADRs live, and how to use them.
 - **Verify**: the commands that prove a change works.
+- **Lessons and taste**: pointers to `docs/agents/lessons.md` and `docs/agents/taste.md`, which the `repo-memory` skill creates and fills over time.
 
 This is a prompt-driven skill, not a script. Explore, present what you found, confirm with the user, then write.
 
@@ -24,7 +25,7 @@ Read what exists. Don't assume.
 - `AGENTS.md` and `CLAUDE.md` at the root: does either exist? Is there already an `## Agent skills` block?
 - `GLOSSARY.md`, `GLOSSARY-MAP.md`, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name.
 - `docs/adr/` and any `src/*/docs/adr/`.
-- `docs/agents/` and `docs/work/`: has this setup run before?
+- `docs/agents/` and `docs/work/`: has this setup run before? Do `docs/agents/lessons.md` and `docs/agents/taste.md` exist yet?
 - How checks run today: `package.json` scripts, `Makefile`, `justfile`, `pyproject.toml`, `Cargo.toml`, `go.mod`, and CI workflows such as `.github/workflows/*.yml` or `.gitlab-ci.yml`.
 - Monorepo signals: `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own sources. Without them, treat the repo as single-context.
 
@@ -90,9 +91,11 @@ Write the block to `AGENTS.md` at the repo root, creating the file if needed. If
 - **Tickets:** [one-line summary, e.g. "local markdown in `docs/work/`"]. See `docs/agents/issue-tracker.md`.
 - **Glossary and decisions:** [single-context or multi-context]. See `docs/agents/glossary-and-decisions.md`.
 - **Verify:** test, typecheck, lint, and run commands. See `docs/agents/verify.md`.
+- **Lessons:** traps and corrections from past sessions. Read `docs/agents/lessons.md` if it exists.
+- **Taste:** what the user likes and rejects in UI and copy. Read `docs/agents/taste.md` if it exists.
 ```
 
-Keep the block to these three lines. `AGENTS.md` loads into every session, so it holds pointers, not rules.
+Keep the block to these five lines. `AGENTS.md` loads into every session, so it holds pointers, not rules.
 
 ### `docs/agents/`
 
@@ -106,12 +109,12 @@ Start from the templates in this folder:
 
 For an "other" tracker, write `docs/agents/issue-tracker.md` from the user's description.
 
-Don't create `GLOSSARY.md`, `docs/adr/`, or `docs/work/` now. The skills that need them create them when they have something to write.
+Don't create `GLOSSARY.md`, `docs/adr/`, `docs/work/`, `docs/agents/lessons.md`, or `docs/agents/taste.md` now. The skills that need them create them when they have something to write.
 
 ## 5. Done
 
-Tell the user setup is complete and which commands and skills now read these files: `/new-feature`, `/fix-bug`, `/new-app`, `/revamp-page`, and `implement`. Say they can edit `docs/agents/*.md` by hand, and only need to re-run this skill to switch trackers or check for drift.
+Tell the user setup is complete and which commands and skills now read these files: `/new-feature`, `/fix-bug`, `/new-app`, `/revamp-page`, and `implement`. Say that the `repo-memory` skill proposes lessons and taste entries at the end of those commands, and writes only the ones they approve. Say they can edit `docs/agents/*.md` by hand, and only need to re-run this skill to switch trackers or check for drift.
 
 ---
 
-Adapted from [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills) by Matt Pocock (MIT). Changes: no triage labels, a new verify section, local markdown by default in `docs/work/`, and `AGENTS.md` as the instruction file.
+Adapted from [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills) by Matt Pocock (MIT). Changes: no triage labels, a new verify section, lessons and taste pointers, local markdown by default in `docs/work/`, and `AGENTS.md` as the instruction file.

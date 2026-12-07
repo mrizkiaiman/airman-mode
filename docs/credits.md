@@ -57,6 +57,8 @@ Each adapted `SKILL.md` names its source at the bottom. The changes are mostly t
 
 `unslop`, `shadcn`, `ui-ux-pro-max`, and `no-use-effect` don't come from either project. See each skill's folder for its background.
 
+`repo-memory` is new. Its lessons file, taste file, and propose-then-approve loop are based on Greg Isenberg's [How to get dangerously good with AI agents](https://x.com/gregisenberg/status/2128546860163879229), scoped to one repo.
+
 ## Licenses
 
 Both upstream projects are MIT licensed. Airman Mode is licensed under [Apache 2.0](../LICENSE). Adapted files keep their attribution to the original authors.

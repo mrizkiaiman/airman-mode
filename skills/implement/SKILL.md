@@ -12,6 +12,7 @@ Treat the text after `/implement` as what to build: a work folder (`docs/work/<s
 
 - Read `docs/agents/issue-tracker.md` and `docs/agents/verify.md`. If either is missing, stop and ask the user to run `/setup-airman`.
 - Read `docs/agents/glossary-and-decisions.md` if it exists, and the glossary and ADRs it points to.
+- Read `docs/agents/lessons.md` if it exists. If the work has UI or user-facing copy, also read `docs/agents/taste.md` if it exists, and follow it.
 
 ## Steps
 
@@ -27,11 +28,13 @@ Treat the text after `/implement` as what to build: a work folder (`docs/work/<s
 
    Closing a ticket can unblock others. Recompute the frontier after each one, and continue until it is empty.
 
-   **Parallel tickets:** frontier tickets don't depend on each other. If your tool has subagents, you may give each frontier ticket to its own subagent with a fresh context. Brief it with paths to the spec, the ticket, and `verify.md` instead of pasting their text, and have it report back only the result and the commits. Without subagents, build the tickets one at a time.
+   **Parallel tickets:** frontier tickets don't depend on each other. If your tool has subagents, you may give each frontier ticket to its own subagent with a fresh context. Brief it with paths to the spec, the ticket, `verify.md`, and the lessons and taste files that exist, instead of pasting their text, and have it report back only the result and the commits. Without subagents, build the tickets one at a time.
 
 4. **Run the full checks.** Run the full test suite, typecheck, and lint from `verify.md`. If the work has a visible surface (a page, an endpoint, a CLI), run the app and exercise it against the spec. "Inconclusive" counts as a failure.
 
 5. **Review.** Run the `code-review` skill on the branch diff against its base, in a fresh context: a subagent, or a separate session if your tool has no subagents. Fix the findings you accept in new commits. Refactors suggested by the review land here, after the tests are green.
+
+6. **Remember.** Run the `repo-memory` skill once for the whole work folder, not per ticket. A ticket that hid a trap, or a review finding the user corrected, is a candidate.
 
 ## Stop when
 
@@ -45,6 +48,7 @@ Treat the text after `/implement` as what to build: a work folder (`docs/work/<s
 - **Checks:** the full check results.
 - **Review:** findings fixed and findings left open, with reasons.
 - **Open:** tickets still open or blocked, and anything unverified.
+- **Memory:** the lessons and taste entries proposed, and which ones the user approved.
 
 ---
 

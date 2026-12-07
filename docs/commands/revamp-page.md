@@ -85,6 +85,8 @@ The work is **small** when it's one page, visual or layout scope, and uses only 
 
 It stops until you pick a variant, or parts of several.
 
+Then it asks, in one line, why the other variants lost. `repo-memory` turns your answer into taste entries: the winner under Liked, the losers under Rejected, and any rule you stated under Always or Never. It writes only the ones you approve. Every variant in a later revamp is built inside `docs/agents/taste.md`.
+
 It won't change design tokens (colors, fonts, spacing, radius) on its own, because they affect every page. If the repo has no design system, `ui-ux-pro-max` creates one here.
 
 ### 5. Small path: build
@@ -99,7 +101,11 @@ It folds in the chosen variant, built from the repo's components (`shadcn` if th
 
 ### 7. Small path: review
 
-`code-review` reads the diff in a fresh context, with `baseline.md` in hand, and looks for behavior that changed without your say. `ui-ux-pro-max` reviews the result for accessibility, touch targets, interaction states, contrast, and responsive layout.
+`code-review` reads the diff in a fresh context, with `baseline.md` in hand, and looks for behavior that changed without your say. It also checks the diff against `taste.md`. `ui-ux-pro-max` reviews the result for accessibility, touch targets, interaction states, contrast, and responsive layout.
+
+### 8. Small path: remember
+
+`repo-memory` proposes lessons from the build, such as a behavior that almost broke. On the large path it runs before the command stops.
 
 ### Large path: plan, instead of 5–7
 
@@ -114,6 +120,7 @@ It folds in the chosen variant, built from the repo's components (`shadcn` if th
 | Characterization tests, committed first | ✅ | ✅ |
 | A branch with small commits | ✅ | — |
 | `docs/work/<slug>/spec.md` and `issues/` | — | ✅ |
+| Approved entries in `docs/agents/taste.md` and `lessons.md` | ✅ | ✅ |
 
 ## Where it stops
 
@@ -134,6 +141,7 @@ It folds in the chosen variant, built from the repo's components (`shadcn` if th
 | 5, small | [`shadcn`](../skills.md#shadcn), [`no-use-effect`](../skills.md#no-use-effect) |
 | 5, large | [`to-spec`](../skills.md#to-spec), [`to-tickets`](../skills.md#to-tickets) |
 | 7 | [`code-review`](../skills.md#code-review), [`ui-ux-pro-max`](../skills.md#ui-ux-pro-max) |
+| 4, 8 | [`repo-memory`](../skills.md#repo-memory) |
 
 ## What you get back
 

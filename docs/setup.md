@@ -65,7 +65,7 @@ You see all three files and the `AGENTS.md` block before anything is written, an
 ### 5. Write
 
 - It writes `docs/agents/issue-tracker.md`, `docs/agents/glossary-and-decisions.md`, and `docs/agents/verify.md`.
-- It adds or updates the `## Agent skills` block in `AGENTS.md`. If the block already exists, setup updates it in place and leaves the rest of the file alone.
+- It adds or updates the `## Agent skills` block in `AGENTS.md`, including the pointers to the lessons and taste files. If the block already exists, setup updates it in place and leaves the rest of the file alone.
 - If the repo also has a `CLAUDE.md`, setup asks whether to add the same block there.
 
 ## What it writes
@@ -78,7 +78,11 @@ You see all three files and the `AGENTS.md` block before anything is written, an
 - **Tickets:** local markdown in `docs/work/`. See `docs/agents/issue-tracker.md`.
 - **Glossary and decisions:** single context. See `docs/agents/glossary-and-decisions.md`.
 - **Verify:** test, typecheck, lint, and run commands. See `docs/agents/verify.md`.
+- **Lessons:** traps and corrections from past sessions. Read `docs/agents/lessons.md` if it exists.
+- **Taste:** what the user likes and rejects in UI and copy. Read `docs/agents/taste.md` if it exists.
 ```
+
+The last two lines point to files that don't exist yet. Setup never creates `lessons.md` or `taste.md`. The `repo-memory` skill creates each one the first time you approve an entry for it. See [Concepts](concepts.md#repo-config).
 
 ### `docs/agents/issue-tracker.md` (local markdown)
 
@@ -147,14 +151,17 @@ These are examples. Setup fills in what it finds in your repo.
 
 A command that **needs** a file stops and asks you to run `/setup-airman` if the file is missing. A command that **uses** a file works without it, with less precise results.
 
-| | `issue-tracker.md` | `glossary-and-decisions.md` | `verify.md` |
-| --- | --- | --- | --- |
-| `/new-feature` | Needs (large path) | Uses | Needs (small path) |
-| `/fix-bug` | — | Uses | Needs |
-| `/new-app` | Needs | Uses | Creates or updates |
-| `/revamp-page` | Needs (large path) | Uses | Needs |
-| `implement` skill | Needs | Uses | Needs |
+| | `issue-tracker.md` | `glossary-and-decisions.md` | `verify.md` | `lessons.md` | `taste.md` |
+| --- | --- | --- | --- | --- | --- |
+| `/new-feature` | Needs (large path) | Uses | Needs (small path) | Uses, proposes | Uses for UI or copy, proposes |
+| `/fix-bug` | — | Uses | Needs | Uses, proposes | — |
+| `/new-app` | Needs | Uses | Creates or updates | Uses, proposes | Uses, proposes |
+| `/revamp-page` | Needs (large path) | Uses | Needs | Uses, proposes | Uses, proposes |
+| `implement` skill | Needs | Uses | Needs | Uses, proposes | Uses for UI or copy, proposes |
+| `code-review` skill | Needs | — | — | Uses | Uses for UI or copy |
+
+**Proposes** means the command runs the `repo-memory` skill at the end. It suggests entries and writes only the ones you approve.
 
 ## Source
 
-Adapted from [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills). The changes: there are no triage labels, `verify.md` is new, the tracker defaults to local markdown, and the work folder is `docs/work/`.
+Adapted from [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills). The changes: there are no triage labels, `verify.md` and the lessons and taste pointers are new, the tracker defaults to local markdown, and the work folder is `docs/work/`.

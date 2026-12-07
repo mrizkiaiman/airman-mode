@@ -13,6 +13,7 @@ This command is for new features only. If the request is to fix something that i
 ## Before you start
 
 - Read `docs/agents/glossary-and-decisions.md` if it exists, and the glossary and ADRs it points to.
+- Read `docs/agents/lessons.md` if it exists. If the feature has UI or user-facing copy, also read `docs/agents/taste.md` if it exists, and follow it.
 - The small path needs `docs/agents/verify.md`. The large path needs `docs/agents/issue-tracker.md`. If the file the chosen path needs is missing, stop and ask the user to run `/setup-airman`.
 
 ## 1. Size the work
@@ -33,13 +34,15 @@ State the verdict and the reason in one line. If the user disagrees, follow thei
 5. **Verify.** Run the single test file and typecheck often, then the full test suite, typecheck, and lint from `verify.md`. If the feature has a visible surface (a page, an endpoint, a CLI), run the app and exercise it. "Inconclusive" counts as a failure.
 6. **Review.** Run the `code-review` skill on the branch diff in a fresh context: a subagent, or a separate session if your tool has no subagents. Fix accepted findings.
 7. **Commit** in small units, each one verified.
+8. **Remember.** Run the `repo-memory` skill.
 
 ## 2b. Large path
 
 1. **Grill.** Use the `grilling` skill until you and the user share an understanding of the feature. When new domain terms or hard-to-reverse decisions come up, use the `domain-modeling` skill to record them.
 2. **Spec.** Use the `to-spec` skill to write the spec to the tracker (for local markdown, `docs/work/<slug>/spec.md`). Agree the test seams with the user before writing.
 3. **Tickets.** Use the `to-tickets` skill to split the spec into thin end-to-end tickets with `Blocked by` edges.
-4. **Stop.** Don't write application code. Tell the user to review the tickets, then build them with the `implement` skill (`/implement docs/work/<slug>`).
+4. **Remember.** Run the `repo-memory` skill. A constraint or rejected option that surfaced during grilling, and that isn't an ADR, is a candidate.
+5. **Stop.** Don't write application code. Tell the user to review the tickets, then build them with the `implement` skill (`/implement docs/work/<slug>`).
 
 ## Stop when
 
@@ -52,6 +55,7 @@ State the verdict and the reason in one line. If the user disagrees, follow thei
 
 - **Small:** what you built, the shape you chose and why, the verification output, the commits, and anything left open.
 - **Large:** the spec path, the tickets with their blocking edges, and the next step.
+- **Both:** the lessons and taste entries proposed, and which ones the user approved.
 
 ---
 

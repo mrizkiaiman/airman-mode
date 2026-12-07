@@ -7,7 +7,7 @@ Skills do one job each. [Commands](../README.md#commands) chain them into workfl
 | [Setup](#setup) | `setup-airman` |
 | [Planning](#planning) | `grilling`, `grill-me`, `to-spec`, `to-tickets`, `wayfinder`, `domain-modeling`, `prototype`, `research` |
 | [Building](#building) | `implement`, `tdd`, `diagnosing-bugs`, `investigate`, `code-review`, `improve-codebase-architecture`, `codebase-design` |
-| [Sessions](#sessions) | `handoff`, `retro` |
+| [Sessions](#sessions) | `handoff`, `retro`, `repo-memory` |
 | [Writing and learning](#writing-and-learning) | `unslop`, `teach`, `elaborate` |
 | [Frontend](#frontend) | `shadcn`, `ui-ux-pro-max`, `no-use-effect` |
 
@@ -29,6 +29,7 @@ Skills do one job each. [Commands](../README.md#commands) chain them into workfl
 | `ui-ux-pro-max` | | | | ● |
 | `shadcn` | | | | ● |
 | `no-use-effect` | | | | ● |
+| `repo-memory` | ● | ● | ● | ● |
 
 After `/new-feature`, `/new-app`, or `/revamp-page` writes tickets, the `implement` skill builds them.
 
@@ -152,6 +153,12 @@ Sums up the current session for the next agent. It points to existing files inst
 Looks back at a session and suggests fixes to the agent's environment rather than its prompt: navigation pointers, automated checks, coding standards, a leaner `AGENTS.md`, cheaper tool calls. It prefers fixes that can be enforced. That means structure first, then types, lint, and CI, then tests, with written rules last.
 
 **Use when** a session took too long or repeated a mistake · **Source** [Matt Pocock](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), with the order from poteto's [`correct`](https://github.com/cursor/plugins/tree/main/pstack/skills/correct)
+
+### repo-memory
+
+Keeps two per-repo files current. `docs/agents/lessons.md` holds traps, corrections, and approaches that failed. `docs/agents/taste.md` holds what you like and reject in UI and copy, each with its reason. At the end of a command it proposes up to three dated entries per file and writes only the ones you approve. It sends terms to the glossary, decisions to ADRs, and enforceable rules to a check instead.
+
+**Output** `docs/agents/lessons.md`, `docs/agents/taste.md` · **Use when** you say "remember this", or explain why you rejected something · **Used by** `/new-feature`, `/fix-bug`, `/new-app`, `/revamp-page`, `implement` · **Source** new, based on Greg Isenberg's [guide to AI agents](https://x.com/gregisenberg/status/2128546860163879229)
 
 ## Writing and learning
 

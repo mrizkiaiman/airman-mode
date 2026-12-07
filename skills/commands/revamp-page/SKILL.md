@@ -17,6 +17,7 @@ This command is for existing pages. A new page or new behavior is `/new-feature`
 - Read `docs/agents/verify.md`. You need its run command to see the page. If it is missing, stop and ask the user to run `/setup-airman`.
 - The large path also needs `docs/agents/issue-tracker.md`. If it is missing when you reach that path, stop and ask the user to run `/setup-airman`.
 - Read `docs/agents/glossary-and-decisions.md` if it exists, and the glossary and ADRs it points to.
+- Read `docs/agents/lessons.md` and `docs/agents/taste.md` if they exist. The taste file's Always, Never, Liked, and Rejected entries constrain every variant you make.
 - Find the repo's design system: theme or token files, the component library, and `components.json` for shadcn/ui. If the page is React, the `no-use-effect` skill applies to every line you write.
 - Use dev or seed data. Don't capture real customer data or secrets in a screenshot.
 
@@ -68,6 +69,8 @@ Report progress at each step in one or two lines.
 
    **Stop** until the user picks a variant, or a mix of parts from several. Write the choice and the reason under `## Direction` in `baseline.md`.
 
+   Ask in one line why the losing variants lost, unless the user already said. Then run the `repo-memory` skill to propose taste entries from the answer: the winner under Liked, each loser under Rejected, and any rule the user stated under Always or Never.
+
 5. **Build or plan.**
 
    **Small path: build.**
@@ -94,6 +97,8 @@ Report progress at each step in one or two lines.
    - Run the `ui-ux-pro-max` skill's review of existing UI on the after screenshots and the changed code: accessibility, touch targets, interaction states, contrast, and responsive layout.
    - Fix accepted findings in new commits, then re-run the step 6 checks they affect.
 
+8. **Remember** (small path). Run the `repo-memory` skill. A behavior that almost broke, or a finding the user rejected with a reason, is a candidate. On the large path, run it before you stop in step 5.
+
 ## Stop when
 
 - No page is named, or the page can't be found.
@@ -114,6 +119,7 @@ Report progress at each step in one or two lines.
   - The results table from `baseline.md`: kept, changed, dropped, and unverified.
   - The verification output, the commits, and anything left open.
 - **Large:** the baseline path, the direction, the spec path, the tickets with their blocking edges, and the next step.
+- **Both:** the lessons and taste entries proposed, and which ones the user approved.
 
 ---
 

@@ -44,7 +44,7 @@ flowchart LR
     P3 --> K(["implement skill"])
 ```
 
-Each run of `/new-app` does one phase step and then stops. Run `/new-app docs/work/<slug>` to come back.
+Each run of `/new-app` does one phase step and then stops. Run `/new-app docs/work/<slug>` to come back. Before every stop, `repo-memory` proposes lessons and taste entries, such as an option you rejected and why, and writes only the ones you approve.
 
 ### Before phase 1: setup
 
@@ -102,6 +102,7 @@ When the map has no open tickets and nothing left in **Not yet specified**:
 | Test, typecheck, and lint config, plus a CI workflow | 3 |
 | `docs/agents/verify.md` | 3 |
 | `docs/work/<slug>/spec.md` and build tickets | 3 |
+| Approved entries in `docs/agents/lessons.md` and `taste.md` | Any |
 
 ## Where it stops
 
@@ -116,6 +117,7 @@ At the end of every phase step. A run never settles more than one non-research d
 | Prototype tickets | [`prototype`](../skills.md#prototype) |
 | Research tickets | [`research`](../skills.md#research) |
 | Spec and build tickets | [`to-spec`](../skills.md#to-spec), [`to-tickets`](../skills.md#to-tickets) |
+| Before every stop | [`repo-memory`](../skills.md#repo-memory) |
 
 ## Sources
 

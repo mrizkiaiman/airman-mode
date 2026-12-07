@@ -35,6 +35,11 @@ Look for the originating spec, in this order:
 
 Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
 
+Two more files count as standards sources when they exist:
+
+- `docs/agents/lessons.md`: a diff that repeats a recorded trap is a finding. Cite the lesson's date and line.
+- `docs/agents/taste.md`: only when the diff touches UI or user-facing copy. A diff that breaks an Always or Never entry, or rebuilds something listed under Rejected, is a finding. Cite the entry.
+
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below — a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.

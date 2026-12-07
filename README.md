@@ -129,10 +129,10 @@ Type a command, then describe the task in plain words, for example `/fix-bug che
 
 | Command | What it does | Skills, in order |
 | --- | --- | --- |
-| [`/new-feature`](docs/commands/new-feature.md) | <ul><li>Builds a brand-new feature</li><li>Sizes it first: small or large</li><li>Small: builds it test-first, runs the repo's checks, gets a review</li><li>Large: interviews you, writes a spec, splits it into tickets, then stops</li></ul> | **Small:** `tdd` → `code-review`<br />**Large:** `grilling` + `domain-modeling` → `to-spec` → `to-tickets` |
-| [`/fix-bug`](docs/commands/fix-bug.md) | <ul><li>Builds a check that fails on the bug before touching code</li><li>Finds the cause with evidence, not guesses</li><li>Commits the failing test, then the smallest fix</li><li>Proves it with the repo's checks and a fresh review</li></ul> | `diagnosing-bugs` → `tdd` → `code-review` |
-| [`/new-app`](docs/commands/new-app.md) | <ul><li>Turns an idea into a map of open decisions</li><li>Settles one decision per session</li><li>Adds test, lint, and CI</li><li>Writes the spec and tickets for the first slice</li></ul> | `setup-airman` → `wayfinder` → `grilling` / `prototype` / `research` per decision → `to-spec` → `to-tickets` |
-| [`/revamp-page`](docs/commands/revamp-page.md) | <ul><li>Redesigns an existing page without losing what it does</li><li>Records before screenshots and a behavior inventory, then locks it in tests</li><li>Picks a direction from three variants or your design</li><li>Small: builds, compares after screenshots, gets a review. Large: spec and tickets</li></ul> | `tdd` → `grilling` → `ui-ux-pro-max` + `prototype` → **Small:** `shadcn` → `code-review` + `ui-ux-pro-max`<br />**Large:** `to-spec` → `to-tickets` |
+| [`/new-feature`](docs/commands/new-feature.md) | <ul><li>Builds a brand-new feature</li><li>Sizes it first: small or large</li><li>Small: builds it test-first, runs the repo's checks, gets a review</li><li>Large: interviews you, writes a spec, splits it into tickets, then stops</li></ul> | **Small:** `tdd` → `code-review`<br />**Large:** `grilling` + `domain-modeling` → `to-spec` → `to-tickets`<br />**Both:** → `repo-memory` |
+| [`/fix-bug`](docs/commands/fix-bug.md) | <ul><li>Builds a check that fails on the bug before touching code</li><li>Finds the cause with evidence, not guesses</li><li>Commits the failing test, then the smallest fix</li><li>Proves it with the repo's checks and a fresh review</li></ul> | `diagnosing-bugs` → `tdd` → `code-review` → `repo-memory` |
+| [`/new-app`](docs/commands/new-app.md) | <ul><li>Turns an idea into a map of open decisions</li><li>Settles one decision per session</li><li>Adds test, lint, and CI</li><li>Writes the spec and tickets for the first slice</li></ul> | `setup-airman` → `wayfinder` → `grilling` / `prototype` / `research` per decision → `to-spec` → `to-tickets`, with `repo-memory` before every stop |
+| [`/revamp-page`](docs/commands/revamp-page.md) | <ul><li>Redesigns an existing page without losing what it does</li><li>Records before screenshots and a behavior inventory, then locks it in tests</li><li>Picks a direction from three variants or your design</li><li>Small: builds, compares after screenshots, gets a review. Large: spec and tickets</li></ul> | `tdd` → `grilling` → `ui-ux-pro-max` + `prototype` → **Small:** `shadcn` → `code-review` + `ui-ux-pro-max` → `repo-memory`<br />**Large:** `to-spec` → `to-tickets` → `repo-memory`<br />Taste entries are proposed after you pick a variant |
 
 > [!NOTE]
 > When a command writes tickets, build them with the `implement` skill: `/implement docs/work/<slug>`.
@@ -174,14 +174,15 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 </details>
 
 <details>
-<summary><b>🔁 Sessions</b> · <code>setup-airman</code> <code>handoff</code> <code>retro</code></summary>
+<summary><b>🔁 Sessions</b> · <code>setup-airman</code> <code>handoff</code> <code>retro</code> <code>repo-memory</code></summary>
 <br />
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
-| `setup-airman` | <ul><li>Configures a repo once</li><li>Where specs, tickets, the glossary, and ADRs live</li><li>The commands to test, typecheck, lint, and run the app</li></ul> | Run it yourself. `/new-app` runs it when it's missing |
+| `setup-airman` | <ul><li>Configures a repo once</li><li>Where specs, tickets, the glossary, and ADRs live</li><li>The commands to test, typecheck, lint, and run the app</li><li>Pointers to the lessons and taste files</li></ul> | Run it yourself. `/new-app` runs it when it's missing |
 | `handoff` | <ul><li>Prints a copy-paste summary of the session in the chat</li><li>Goal, state, decisions, open questions, and next step</li><li>Paste it as the first message of the next session</li></ul> | On its own |
 | `retro` | <ul><li>Reviews a finished session</li><li>Suggests fixes to the agent's environment, not the prompt</li><li>Prefers checks that enforce themselves over written rules</li></ul> | On its own |
+| `repo-memory` | <ul><li>Keeps `docs/agents/lessons.md`: traps, corrections, and what failed</li><li>Keeps `docs/agents/taste.md`: what you like and reject in UI and copy, with reasons</li><li>Proposes dated entries and writes only the ones you approve</li></ul> | `/new-feature`, `/fix-bug`, `/new-app`, `/revamp-page`, `implement` |
 
 </details>
 

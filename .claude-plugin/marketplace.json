@@ -25,6 +25,7 @@
         "./skills/investigate",
         "./skills/no-use-effect",
         "./skills/prototype",
+        "./skills/repo-memory",
         "./skills/retro",
         "./skills/setup-airman",
         "./skills/shadcn",

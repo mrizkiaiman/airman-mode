@@ -20,6 +20,8 @@ Each run does one phase step and then stops. Never start building the app itself
 - If the folder is not a git repo, offer to run `git init`.
 - If `docs/agents/` doesn't exist, run the `setup-airman` skill first. In a brand-new repo, expect `verify.md` to be mostly `none`; phase 3 fills it in.
 - Read `docs/agents/glossary-and-decisions.md` and the glossary and ADRs it points to, if they exist.
+- Read `docs/agents/lessons.md` and `docs/agents/taste.md` if they exist.
+- Before every stop below, run the `repo-memory` skill. A rejected option and its reason, or a taste the user voiced while picking a prototype, are candidates. A settled decision goes in an ADR, not in lessons.
 
 ## Phase 1: Chart the map (one session)
 
@@ -60,6 +62,7 @@ Move to phase 3 when the map has no open tickets and nothing left under Not yet 
 - **Phase 1:** the destination, the map path, the tickets created by type, and the research started.
 - **Phase 2:** the decision made, files written (glossary, ADRs, prototype branch), how the map changed, and the next ticket.
 - **Phase 3:** the guardrails added, the spec path, the tickets, and the next command.
+- **Every phase:** the lessons and taste entries proposed, and which ones the user approved.
 
 ---
 

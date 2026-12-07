@@ -14,6 +14,7 @@ Every line you ship must trace back to runtime evidence. A change that "might al
 
 - Read `docs/agents/verify.md` for the test, typecheck, lint, and run commands. If it is missing, ask the user to run `/setup-airman`, or to give you the commands to use for this session.
 - Read `docs/agents/glossary-and-decisions.md` if it exists, and the glossary and ADRs it points to.
+- Read `docs/agents/lessons.md` if it exists. A lesson in the bug's area may already name the trap.
 - Redact secrets in everything you show. Write `<REDACTED>`.
 
 ## Steps
@@ -47,6 +48,8 @@ Report progress at each step in one or two lines.
 
 7. **Review.** Run the `code-review` skill on the diff since the branch point, in a fresh context: a subagent, or a separate session if your tool has no subagents. Look hard for symptom patches that leave the root cause alive. Fix accepted findings in new commits.
 
+8. **Remember.** Run the `repo-memory` skill. A root cause that looked like something else, or a hypothesis that cost time before evidence refuted it, is a lesson candidate.
+
 If the hunt has to stop before step 4, write what you know to `docs/work/<bug-slug>/notes.md`: the loop command, the hypotheses ruled out with their evidence, and the current lead. The next session can resume from there.
 
 ## Stop when
@@ -63,6 +66,7 @@ Never push or open a pull request unless the user asks.
 - **Fix:** what changed, and the commits.
 - **Proof:** the feedback loop output failing before the fix and passing after, plus the check results.
 - **Open:** anything unverified, a missing test seam, or review findings you didn't fix.
+- **Memory:** the lessons proposed, and which ones the user approved.
 
 ---
 

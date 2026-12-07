@@ -27,6 +27,7 @@ This page records why Airman Mode is shaped the way it is, what was left out on 
 | **`/revamp-page`** | It writes a behavior inventory and characterization tests before any redesign, and needs before and after screenshots, asking you for them when the tool can't take them | A revamp's main risk is behavior that disappears without anyone noticing, and a screen nobody looked at proves nothing |
 | **Git** | Branch off `main`, commit small verified units, commit a failing test before its fix, and never push without being asked | The history proves the work, and you stay in control of what leaves your machine |
 | **Review** | A fresh context, ideally on a different model | The agent that wrote the code is the worst judge of it |
+| **Repo memory** | `docs/agents/lessons.md` and `docs/agents/taste.md`, one dated line with a reason per entry. `repo-memory` proposes entries at the end of a command and writes only approved ones. Neither file exists until the first approval | Agents stop repeating a repo's mistakes and stop ignoring the user's taste. Approval keeps the files short and true, and the reason lets an agent judge cases the rule didn't foresee |
 | **Handoff** | Printed in the chat, pasted as the first message of the next session | No file to hunt for, and no switching context |
 | **Names** | Plain names that avoid tool built-ins such as `/review`, `/init`, and `/resume` | Short to type, with no clashes |
 | **Upstream** | Adapted skills are copied in with their source URL | We control the wording, and the skills point to `/setup-airman` |
@@ -59,7 +60,13 @@ These are good ideas that wait for a real need.
    - [x] Remove the planned markers from the docs
 4. **Frontend**
    - [x] `/revamp-page`, with `prototype`, `ui-ux-pro-max`, `shadcn`, and `no-use-effect` wired in
-5. **Field test**
+5. **Repo memory**
+   - [x] `repo-memory` with `lessons.md` and `taste.md`, wired into every command, `implement`, `code-review`, and `/setup-airman`
+   - [ ] Use it in one app repo for a week and trim what doesn't earn its place
+   - [ ] `autonomy.md`: what an agent may decide alone and what it must ask about
+   - [ ] Eval cases harvested from corrections in app repos, and evals for one skill in this repo
+   - [ ] A scheduled review that writes proposals to `docs/work/proposed/<date>.md`
+6. **Field test**
    - [ ] Run each command once in a real repo, and record what differed per tool in its guide
    - [ ] Mark the tool guides as tested
 

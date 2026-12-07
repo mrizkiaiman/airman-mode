@@ -61,7 +61,16 @@ Commands need to know a few things about each repo. `/setup-airman` writes them 
 | `glossary-and-decisions.md` | Where are the glossary and ADRs, and how should I use them? | Every command that explores code |
 | `verify.md` | How do I test, typecheck, lint, and run this app? | `/fix-bug`, `/new-feature`, `/revamp-page`, `implement` |
 
-It also adds a three-line block to `AGENTS.md` that points to these files. `AGENTS.md` is loaded in every session, so it stays short: pointers only, no rules. See [Repo setup](setup.md).
+Two more files grow over time instead of being written once. The `repo-memory` skill creates them the first time you approve an entry:
+
+| File | Answers | Used by |
+| --- | --- | --- |
+| `lessons.md` | What traps, corrections, and failed approaches has this repo taught us? | Every command, `implement`, `code-review` |
+| `taste.md` | What does the user like and reject in UI and copy, and why? | `/revamp-page`, plus `/new-feature`, `implement`, and `code-review` when the work touches UI or copy |
+
+Every entry is one dated line with a reason. At the end of a command, `repo-memory` proposes a few entries and writes only the ones you approve, so the files stay short and true.
+
+`/setup-airman` also adds a five-line block to `AGENTS.md` that points to all of these files. `AGENTS.md` is loaded in every session, so it stays short: pointers only, no rules. See [Repo setup](setup.md).
 
 ## The work folder
 
@@ -132,6 +141,7 @@ Because all state lives in files and git, switching tools takes two steps:
 | **Command** | A skill that chains other skills into a workflow. You start it by name. |
 | **Skill** | A `SKILL.md` that does one job. |
 | **Repo config** | The three files in `docs/agents/` that `/setup-airman` writes. |
+| **Repo memory** | `docs/agents/lessons.md` and `docs/agents/taste.md`, which grow by approved entries. |
 | **Work folder** | `docs/work/<slug>/`, which holds the spec, tickets, and map for one piece of work. |
 | **Frontier** | Open tickets whose blockers are all done. |
 | **Feedback loop** | A fast check that goes red on a bug and green once it's fixed. |

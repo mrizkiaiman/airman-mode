@@ -35,7 +35,8 @@ flowchart TD
     D -->|all refuted| C
     E --> F[Verify and clean up]
     F --> G[Review in a fresh context]
-    G --> H([Report])
+    G --> M[Propose lessons]
+    M --> H([Report])
 ```
 
 ### 1. Build a feedback loop
@@ -94,12 +95,17 @@ If there is no good seam for a test, it says so. That gap is part of the result:
 
 `code-review` reads the diff in a fresh context. The review checks for missed root causes and patches that only hide the symptom.
 
+### 8. Remember
+
+`repo-memory` proposes up to three lessons for `docs/agents/lessons.md`, such as a root cause that looked like something else, or a hypothesis that cost time before the evidence refuted it. It writes only the ones you approve. The next `/fix-bug` reads them before it starts.
+
 ## What it writes
 
 | Output | Where |
 | --- | --- |
 | Failing-test commit, then fix commit | A branch |
 | Notes for a hunt that spans sessions (only if needed) | `docs/work/<bug-slug>/notes.md` |
+| Approved lessons | `docs/agents/lessons.md` |
 
 ## Where it stops
 
@@ -114,6 +120,7 @@ If there is no good seam for a test, it says so. That gap is part of the result:
 | 1–4 | [`diagnosing-bugs`](../skills.md#diagnosing-bugs) |
 | 5 | [`tdd`](../skills.md#tdd) |
 | 7 | [`code-review`](../skills.md#code-review) |
+| 8 | [`repo-memory`](../skills.md#repo-memory) |
 
 ## What you get back
 

@@ -25,7 +25,7 @@ The skills CLI looks up to three folder levels below `skills/`, so `skills/comma
 1. **`name` equals the folder name.** Use lowercase letters, digits, and hyphens. Kiro rejects a mismatch.
 2. **Don't name a specific tool.** Write "spawn a subagent with a fresh context", not the subagent tool's name in one product. Tool-specific notes go in [`docs/harness/`](harness/README.md).
 3. **Take input from the message.** Write "treat the text after the skill name as the bug description, and ask if it's empty". Don't use `$ARGUMENTS`.
-4. **Point to repo config, don't restate it.** Refer to `docs/agents/issue-tracker.md`, `glossary-and-decisions.md`, and `verify.md` by path.
+4. **Point to repo config, don't restate it.** Refer to `docs/agents/issue-tracker.md`, `glossary-and-decisions.md`, and `verify.md` by path. A skill that explores code also reads `lessons.md`, and one that touches UI or copy reads `taste.md`, if they exist. A command that ends a piece of work runs the `repo-memory` skill before its reply.
 5. **Say whether a config file is required.** If the skill can't work without a file, it says so and points to `/setup-airman`. If the file only improves the result, mention it in plain prose and carry on without it.
 6. **Avoid built-in names.** Don't take names that tools already use, such as `review`, `init`, or `resume`.
 7. **Write in English** for agents: short imperative sentences, one instruction per sentence, no filler.
