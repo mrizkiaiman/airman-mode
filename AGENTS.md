@@ -24,21 +24,6 @@ Look-at: <page or route to check, omit when nothing visible changed>
 
 A verify hook (`.agents/verify.mjs`) typechecks, lints, and runs the related tests for the files your session edited when you stop. It sends you back to work when any check fails, so fix it before you report. It doesn't see edits made through the shell (sed, heredocs), so run the typecheck yourself after those.
 
-## NOW.md
-
-`NOW.md` at the repo root tells the owner where this app stands in ten seconds when they switch to it. At the end of any session that changed something, rewrite it (don't append; git keeps the history). Ten lines at most:
-
-```
-# Now
-- Doing: <what is in flight, one line>
-- Next: <the next concrete step>
-- Waiting on owner: <decisions or approvals needed, or "nothing">
-- Watch out: <anything half-done or fragile, or "nothing">
-- Updated: <YYYY-MM-DD> by <tool name>
-```
-
-Read `NOW.md` first when you start work in this repo. If the owner's first message is only "lanjut", "status", "continue" or similar, open with a 2–3 line summary of `NOW.md`, then carry on with **Next** unless it waits on the owner.
-
 ## Review queue
 
 The owner reviews work from all apps in one list. When they ask for the review queue, "review", or the status of all apps, run `/home/mrizkiaiman/.nvm/versions/node/v24.22.2/bin/node /home/mrizkiaiman/Projects/agent-kit/review.mjs` (from a Windows shell: `wsl.exe -e /home/mrizkiaiman/.nvm/versions/node/v24.22.2/bin/node /home/mrizkiaiman/Projects/agent-kit/review.mjs`) and show its output as is. Add `--html` to open it as a page. Run `... done <app>` or `... done all` only when the owner says they've reviewed it.
