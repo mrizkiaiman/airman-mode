@@ -72,11 +72,13 @@ It states the verdict and the reason in one line and keeps going. Say "treat thi
 
 **a. Trace and settle the shape**, as in the small path.
 
-**b. Plan in the chat.** About 15 lines at most: the shape, the steps in order, what each step touches, and two to five real-world test cases. No spec or ticket files.
+**b. Plan in the chat.** About 15 lines at most: the shape, the steps in order, what each step touches, and two to five lines of what must be proven on the running app, such as "Viewer can't export invoices". No steps for those yet, and no spec or ticket files.
 
 **c. You approve once.** Change anything you like. This is the only stop before code.
 
-**d. Build, verify, review**, one plan step at a time, then the real-world test cases on the running app. If `verify.md` says you run them, it hands them to you.
+**d. Build, verify, review**, one plan step at a time.
+
+**e. Real-world test cases.** Now that the feature exists, each approved line becomes a test case with steps and an exact `Expected:` line, then gets run on the running app. If `verify.md` says you run them, it hands you the checklist.
 
 ### 5. Large path
 
@@ -105,6 +107,22 @@ At the very end, once per feature, `repo-memory` proposes lessons and taste entr
 ## Real-world test cases
 
 Large features end with one extra ticket, always last and blocked by every other ticket. It holds a checklist of cases to run on the real, running app. Unit and integration tests from `tdd` don't count here.
+
+It's written in two passes:
+
+- **Before the build**, `to-tickets` writes each case as one line of what must be proven. You approve that list at the plan review, so what counts as done is settled before any code.
+- **After the build**, `implement` expands each line in place into steps and an exact `Expected:` line, using the real labels and URLs of what it built. It can't reword, weaken, or drop an approved line.
+
+Before the build:
+
+```markdown
+## Checklist
+
+- [ ] **TC1 · Owner can export all invoices**
+- [ ] **TC2 · Viewer can't export invoices** (negative)
+```
+
+After the build, ready to run:
 
 ```markdown
 # 04 — Real-world test cases

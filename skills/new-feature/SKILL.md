@@ -57,9 +57,10 @@ State the verdict and the reason in one line, then go on. Don't wait for a confi
 ## 2b. Medium path
 
 1. **Trace** and **settle the shape**, as in the small path.
-2. **Plan in the chat.** Write a short plan, no more than about 15 lines: the shape you chose, the steps in order, the modules or areas each step touches, and two to five real-world test cases (what to do on the running app, and what to expect). Don't write a spec or ticket files.
+2. **Plan in the chat.** Write a short plan, no more than about 15 lines: the shape you chose, the steps in order, the modules or areas each step touches, and **what must be proven** on the running app: two to five lines, one per case, including at least one negative case, such as "Viewer can't export invoices". No steps yet. Don't write a spec or ticket files.
 3. **One approval.** Ask the user to approve or change the plan. This is the only stop before code.
-4. **Build and verify.** Follow **Build, verify, review** below, one plan step at a time, then run the real-world test cases on the running app, or hand them to the user if `verify.md` says `Real-world tests run by: me`.
+4. **Build and verify.** Follow **Build, verify, review** below, one plan step at a time.
+5. **Real-world test cases.** Now that the feature exists, expand each approved line into a test case: setup from `verify.md`, bullet steps with one action each and concrete data, and an `Expected:` line with the exact text or values from the app you built. Keep each approved line as it was; don't reword, weaken, or drop one. Then run them on the running app, or, if `verify.md` says `Real-world tests run by: me`, give the user the checklist and wait for their result. A failed case gets fixed, then rerun.
 
 ## 2c. Large path
 

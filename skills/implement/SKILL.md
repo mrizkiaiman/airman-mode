@@ -30,11 +30,12 @@ Treat the text after `/implement` as what to build: a work folder (`docs/work/<s
 
    **The real-world tests ticket** is always last, and it isn't built with `tdd`. When every other ticket is done:
    1. Run the full checks (step 4) first, so the cases run on code that passes them.
-   2. Start the app with the setup in the ticket and in `verify.md`.
-   3. If `Tested by: agent`, run each case on the running app the way `verify.md` describes, step by step. Tick a case that matches its `Expected:` line, and add one line under it saying what you saw. Never tick a case because a unit test passed. If you can't run a case, such as one that needs a real device, leave it unticked, say why, and hand it to the user.
-   4. If `Tested by: me`, tell the user the app is ready to test, how to start it, and the path to the ticket, then wait. The user ticks the boxes and reports failures in the chat.
-   5. For each failed case, add `❌ <what happened> → <NN>-fix-<slug>` under it, write that fix ticket, build it like any other ticket, then rerun only the failed cases. Remove the ❌ line once a case passes.
-   6. Close the ticket when every box is ticked. The feature is done then.
+   2. **Write the steps.** Fill in `## Setup` from `verify.md`: how to start the app, reset or seed data, and which account to use. Then expand each one-line case in place: bullet steps with one action each and concrete data, and an `Expected:` line with exact text, values, or file names taken from the app you just built. Keep every case line as it was approved. Don't reword it, weaken it, or drop it. If a case can't be proven as written, ask the user. You may add a case the build showed was missing; say so in the reply. Commit the expanded ticket.
+   3. Start the app with that setup.
+   4. If `Tested by: agent`, run each case on the running app the way `verify.md` describes, step by step. Tick a case that matches its `Expected:` line, and add one line under it saying what you saw. Never tick a case because a unit test passed. If you can't run a case, such as one that needs a real device, leave it unticked, say why, and hand it to the user.
+   5. If `Tested by: me`, tell the user the app is ready to test, how to start it, and the path to the ticket, then wait. The user ticks the boxes and reports failures in the chat.
+   6. For each failed case, add `❌ <what happened> → <NN>-fix-<slug>` under it, write that fix ticket, build it like any other ticket, then rerun only the failed cases. Remove the ❌ line once a case passes.
+   7. Close the ticket when every box is ticked. The feature is done then.
 
    **Parallel tickets:** frontier tickets don't depend on each other. If your tool has subagents, you may give each frontier ticket to its own subagent with a fresh context. Brief it with paths to the spec, the ticket, `verify.md`, and the lessons and taste files that exist, instead of pasting their text, and have it report back only the result and the commits. Without subagents, build the tickets one at a time.
 

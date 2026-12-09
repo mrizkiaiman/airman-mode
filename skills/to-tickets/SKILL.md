@@ -37,7 +37,7 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges** — the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
-**Always add one last ticket: Real-world test cases.** It is blocked by every other ticket, and holds a checklist of cases to run on the real, running app, in the template below. Write each case so anyone can follow it without having seen the feature: one action per bullet, concrete data, and an `Expected:` line with exact text, values, or file names you can check. Cover the main flows, then at least one negative case (permissions, invalid input) and one edge case (empty data, special characters, limits). Take the setup steps from `docs/agents/verify.md`. Set `Tested by` from the `Real-world tests run by` line in `verify.md`, unless the user picked otherwise for this feature.
+**Always add one last ticket: Real-world test cases.** It is blocked by every other ticket, and holds a checklist of what must be proven on the real, running app, in the template below. Write each case now as **one line**: what must be true, from the user's side, such as "Viewer can't export invoices". Cover the main flows, then at least one negative case (permissions, invalid input) and one edge case (empty data, special characters, limits). Don't write steps yet: the `implement` skill adds them after the feature is built, when the real labels, URLs, and flows exist. Set `Tested by` from the `Real-world tests run by` line in `verify.md`, unless the user picked otherwise for this feature.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change — rename a column, retype a shared symbol — whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket — green is promised only there.
 
@@ -121,21 +121,24 @@ Run on the real, running app with realistic data. Unit and integration tests fro
 
 ## Setup
 
-- <how to start the app and reset or seed data>
-- <which account to log in as>
+Filled in by `implement` before testing.
 
 ## Checklist
 
-- [ ] **TC1 · <what the user does, in a few words>**
-  - <step>
-  - <step>
-  - Expected: <exact text, value, or file name you can check>
-
-- [ ] **TC2 · <negative or edge case>** (negative)
-  - <step>
-  - Expected: <...>
+- [ ] **TC1 · <what must be true, in one line>**
+- [ ] **TC2 · <negative case>** (negative)
+- [ ] **TC3 · <edge case>** (edge)
 
 </real-world-tests-template>
+
+After the build, `implement` fills in Setup and expands each line in place into steps and an `Expected:` line:
+
+```markdown
+- [ ] **TC2 · Viewer can't export invoices** (negative)
+  - Log in as viewer@acme.test
+  - Go to Invoices
+  - Expected: no "Export CSV" button, and `/api/invoices/export` returns 403
+```
 
 There is no results section. A ticked box means the case passed. When a case fails, the agent adds one line under it, `❌ <what happened> → <fix ticket>`, and removes that line once the case passes on a rerun. Who ran it and when comes from the git history of the file.
 
