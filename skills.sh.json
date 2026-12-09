@@ -2,31 +2,31 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Commands",
-      "description": "Workflows you start by name. Each one chains focused skills in a fixed order.",
+      "title": "Airman",
+      "description": "The /new-feature command and every skill it calls. Install this group together.",
       "skills": [
-        "new-feature"
+        "new-feature",
+        "setup-airman",
+        "grilling",
+        "domain-modeling",
+        "to-spec",
+        "to-tickets",
+        "tdd",
+        "codebase-design",
+        "code-review",
+        "implement",
+        "repo-memory"
       ]
     },
     {
       "title": "Development",
       "description": "Development workflows, engineering standards, and implementation tools.",
       "skills": [
-        "code-review",
-        "codebase-design",
-        "domain-modeling",
-        "grilling",
         "handoff",
-        "implement",
         "improve-codebase-architecture",
         "no-use-effect",
         "prototype",
-        "repo-memory",
-        "setup-airman",
         "shadcn",
-        "tdd",
-        "to-spec",
-        "to-tickets",
         "ui-ux-pro-max",
         "wayfinder"
       ]

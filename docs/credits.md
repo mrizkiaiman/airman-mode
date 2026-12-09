@@ -55,3 +55,5 @@ Each adapted `SKILL.md` names its source at the bottom. The changes are mostly t
 ## Licenses
 
 Both upstream projects are MIT licensed. Airman Mode is licensed under [Apache 2.0](../LICENSE). Adapted files keep their attribution to the original authors.
+
+The README diagram is drawn with [Rough.js](https://roughjs.com) (MIT) and embeds [Excalifont](https://github.com/excalidraw/excalidraw) from Excalidraw, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org).

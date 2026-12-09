@@ -29,7 +29,7 @@ Airman Mode has two kinds of `SKILL.md`. Both live in this repo and both install
 | **Examples** | `/new-feature` | `tdd`, `to-spec`, `implement` |
 | **Who starts it** | You, by typing its name | You, a command, or the agent |
 | **Calls** | Skills only, never another command | Sometimes other skills |
-| **Lives in** | `skills/commands/<name>/` | `skills/<name>/` |
+| **Lives in** | `skills/<name>/` | `skills/<name>/` |
 
 ### How they look in your tool
 

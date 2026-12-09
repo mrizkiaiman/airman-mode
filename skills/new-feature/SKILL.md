@@ -6,9 +6,17 @@ disable-model-invocation: true
 
 # New feature
 
-## Check setup first
+## Check skills first
 
-Before anything else, even before reading the request, check that `/setup-airman` has run in this repo. It writes these three files, and this command needs all of them:
+This command calls these skills by name: `grilling`, `domain-modeling`, `to-spec`, `to-tickets`, `tdd`, `codebase-design`, `code-review`, `implement`, and `repo-memory`. Look at the skills available to you in this session. If any is missing, stop before anything else. Name the missing skills and give the user this command to install the full set, then ask them to restart their agent and run `/new-feature` again:
+
+```bash
+npx skills add mrizkiaiman/airman-mode -g -s new-feature -s setup-airman -s grilling -s domain-modeling -s to-spec -s to-tickets -s tdd -s codebase-design -s code-review -s implement -s repo-memory
+```
+
+## Check setup
+
+Next, before reading the request, check that `/setup-airman` has run in this repo. It writes these three files, and this command needs all of them:
 
 - `docs/agents/issue-tracker.md`
 - `docs/agents/glossary-and-decisions.md`

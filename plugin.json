@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "airman-mode",
+  "version": "0.1.0",
+  "description": "One command from idea to verified commits. /new-feature sizes the work, builds small features test-first, plans large ones into a spec and tickets, and proves every change."
+}

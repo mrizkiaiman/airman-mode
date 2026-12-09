@@ -6,11 +6,11 @@
 
 # Airman Mode
 
-**Opinionated agent workflows for the whole software lifecycle.**<br />
-Plan it, build it, fix it, and prove it, with any coding agent that speaks Agent Skills.
+**One command from idea to verified commits.**<br />
+Works in Claude Code, Codex, Antigravity, Cursor, and any agent that speaks Agent Skills.
 
 <img src="assets/badges/agent-skills.svg" alt="Agent Skills: SKILL.md" />
-<img src="assets/badges/commands.svg" alt="Commands: 4" />
+<img src="assets/badges/commands.svg" alt="Commands: 1" />
 <img src="assets/badges/tool-neutral.svg" alt="Tool-neutral" />
 <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: Apache 2.0" /></a>
 
@@ -20,40 +20,11 @@ Plan it, build it, fix it, and prove it, with any coding agent that speaks Agent
 
 <br />
 
-<table>
-<tr>
-<td width="50%" valign="top">
+Type `/new-feature`, say what you want in plain words, and get back verified commits or a ready-to-build plan.
 
-### 🧭 Workflows, not prompts
-
-Type one command and it runs a fixed chain of skills: interview, spec, tickets, test-first build, review. You describe the task in plain words.
-
-</td>
-<td width="50%" valign="top">
-
-### ✅ Proof over claims
-
-A bug fix starts with a check that fails on the bug. Every commit runs the repo's checks, and review happens in a fresh context.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 📁 State lives in files
-
-Specs, tickets, and maps are markdown in `docs/work/`, committed with the code. Any tool and any session can pick the work up.
-
-</td>
-<td width="50%" valign="top">
-
-### 🔌 Tool-neutral
-
-Skills never name a specific tool. Use them in Claude Code, Codex, Cursor, OpenCode, T3 Code, Antigravity, or Kiro.
-
-</td>
-</tr>
-</table>
+- **Sized first.** Small work is built test-first. Large work becomes a spec and tickets before any code is written.
+- **Proven, not claimed.** Your repo's tests, typecheck, and lint run on every change, and a fresh-context review checks the diff.
+- **Gets better with use.** Lessons and taste you approve are kept, so your agent doesn't make the same mistake twice.
 
 ## Getting started
 
@@ -61,20 +32,40 @@ You need Node.js (for `npx`), a git repository, and an agent that supports [Agen
 
 ### 1. Install
 
-Install every skill globally, and pick your agents when asked:
+Each option installs `/new-feature` together with every skill it calls.
+
+**Any agent**, with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add mrizkiaiman/airman-mode --skill '*' --global
+npx skills add mrizkiaiman/airman-mode -g -s new-feature -s setup-airman -s grilling -s domain-modeling -s to-spec -s to-tickets -s tdd -s codebase-design -s code-review -s implement -s repo-memory
 ```
 
-Or name the agents up front:
+Add `-a claude-code -a codex -a cursor` to pick agents up front, or use `--skill '*'` to install every skill in this repo.
+
+**Claude Code plugin:**
+
+```text
+/plugin marketplace add mrizkiaiman/airman-mode
+/plugin install airman@airman-mode
+```
+
+Plugin skills are namespaced, so the command shows up as `/airman:new-feature`.
+
+**Codex plugin:**
 
 ```bash
-npx skills add mrizkiaiman/airman-mode --skill '*' --global -a claude-code -a codex -a cursor
+codex plugin marketplace add mrizkiaiman/airman-mode
 ```
 
-> [!TIP]
-> Install all skills, not just the commands. Commands call other skills by name.
+Then install **Airman Mode** from the plugin directory in Codex.
+
+**Antigravity plugin:**
+
+```bash
+agy plugin install https://github.com/mrizkiaiman/airman-mode
+```
+
+The Codex and Antigravity plugins install every skill in this repo.
 
 ### 2. Set up each repo once
 
@@ -98,21 +89,12 @@ To remove one skill, run `npx skills remove <name> --global`.
 
 Start with `/new-feature`. Small work ends in verified commits. Large work ends in a spec and tickets, which the `implement` skill then builds.
 
-```mermaid
-flowchart LR
-    idea([Idea]) --> feature["/new-feature"]
-    feature -- large --> tickets[("docs/work/<br/>spec + tickets")]
-    feature -- small --> done([Verified commits])
-    tickets --> implement["implement skill"]
-    implement --> done
-
-    classDef cmd fill:#4f46e5,stroke:#4338ca,color:#ffffff
-    classDef state fill:#f59e0b,stroke:#d97706,color:#1f2937
-    classDef finish fill:#16a34a,stroke:#15803d,color:#ffffff
-    class feature,implement cmd
-    class tickets state
-    class done finish
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/how-it-works-dark.svg">
+    <img src="assets/diagrams/how-it-works-light.svg" width="760" alt="Idea goes to /new-feature. Small work ends in verified commits. Large work becomes a spec and tickets in docs/work/, which the implement skill builds into verified commits.">
+  </picture>
+</p>
 
 The mental model, the work folder, and the git rules are in [Concepts](docs/concepts.md).
 

@@ -18,7 +18,7 @@ This page covers the conventions every skill in this repo follows, with template
 
 Personal workflows live outside `skills/` and aren't published: `learning-records/` and its `record` skill, `mrizkiaiman/skills/`, and `AI-CONTEXT.md`.
 
-The skills CLI looks up to three folder levels below `skills/`, so `skills/commands/<name>/SKILL.md` is found. When installed, every skill becomes a flat folder named after the skill.
+Every skill and command sits one level below `skills/`, as `skills/<name>/SKILL.md`. The Codex and Antigravity plugins only look one level deep, so don't nest them. When installed, every skill becomes a flat folder named after the skill.
 
 ## Rules for every skill
 
@@ -105,7 +105,8 @@ A skill gets one entry in [`skills.md`](skills.md).
 
 ## Checklist for a new skill or command
 
-- [ ] `skills/<name>/SKILL.md`, or `skills/commands/<name>/SKILL.md`
+- [ ] `skills/<name>/SKILL.md`, never nested deeper
+- [ ] A command's skills are listed in the `airman` plugin in `.claude-plugin/marketplace.json`, in its "Check skills first" section, and in the README install line
 - [ ] `name` matches the folder, and the description follows the rules above
 - [ ] No tool names and no `$ARGUMENTS`
 - [ ] Source linked, if adapted
