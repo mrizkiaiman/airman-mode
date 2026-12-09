@@ -78,7 +78,7 @@ It states the verdict and the reason in one line and keeps going. Say "treat thi
 
 **d. Build, verify, review**, one plan step at a time.
 
-**e. Real-world test cases.** Now that the feature exists, it writes test cases that prove every approved AC, each with `Proves: AC n`, steps, and an exact `Expected:` line, then runs them on the running app. If `verify.md` says you run them, it hands you the checklist.
+**e. Real-world test cases.** Now that the feature exists, it writes as few test cases as prove every approved AC, usually one to three journeys, each with `Proves: AC n`, steps, and an exact `Expected:` line, then runs them on the running app. If `verify.md` says you run them, it hands you the checklist.
 
 ### 5. Large path
 
@@ -108,6 +108,8 @@ At the very end, once per feature, `repo-memory` proposes lessons and taste entr
 
 Large features end with one extra ticket, always last and blocked by every other ticket. When a fix or a new ticket is added later, it takes the test ticket's number and the test ticket moves down, so it stays last in the folder and in every list. It holds a checklist of cases to run on the real, running app. Unit and integration tests from `tdd` don't count here.
 
+The list stays compact: **as few cases as possible, ideally under 10**. More is fine when the feature truly needs it, with the reason given at the plan review. Each case is a journey that walks through several acceptance criteria in one run, the way you'd test by hand. A new case starts only when the setup changes, such as another account, or when one failure would hide the checks after it.
+
 Each case says which acceptance criteria it proves. Every AC in the build tickets must be proven by at least one case, except an AC marked `(tdd)`, which only code can show and an automated test proves instead.
 
 It's written in two passes:
@@ -120,8 +122,8 @@ Before the build:
 ```markdown
 ## Checklist
 
-- [ ] **TC1 · Owner can export all invoices** · Proves: AC 01.1
-- [ ] **TC2 · Viewer can't export invoices** (negative) · Proves: AC 02.1
+- [ ] **TC1 · Owner exports all, filters, exports again** · Proves: AC 01.1, AC 01.2, AC 01.3
+- [ ] **TC2 · Viewer can't export** (negative) · Proves: AC 02.1
 ```
 
 After the build, ready to run:
@@ -142,10 +144,11 @@ Run on the real, running app with realistic data. Unit and integration tests fro
 
 ## Checklist
 
-- [ ] **TC1 · Export all invoices** · Proves: AC 01.1
-  - Go to Invoices
-  - Click "Export CSV"
-  - Expected: `invoices-<today>.csv`, 12 rows plus a header
+- [ ] **TC1 · Owner exports all, filters, exports again** · Proves: AC 01.1, AC 01.2, AC 01.3
+  - Go to Invoices, click "Export CSV"
+  - Expected: `invoices-<today>.csv`, 12 rows plus a header, and "Lee, Park & Co" in one cell
+  - Set the Status filter to "Overdue", click "Export CSV" again
+  - Expected: 3 rows, all "Overdue"
 
 - [ ] **TC2 · Viewer can't export** (negative) · Proves: AC 02.1
   - Log in as viewer@acme.test
@@ -158,7 +161,9 @@ The AC live in the build tickets:
 ## Acceptance criteria
 
 - [ ] **AC 01.1** · Owner can download all invoices as one CSV file
-- [ ] **AC 01.2** · The export streams rows instead of loading them all (tdd)
+- [ ] **AC 01.2** · The export respects the current status filter
+- [ ] **AC 01.3** · Client names with commas stay in one column
+- [ ] **AC 01.4** · The export streams rows instead of loading them all (tdd)
 ```
 
 A failed case unticks the AC it proves until the fix passes.
