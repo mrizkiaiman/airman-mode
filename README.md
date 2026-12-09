@@ -118,14 +118,32 @@ The mental model, the work folder, and the git rules are in [Concepts](docs/conc
 > [!IMPORTANT]
 > **Run `/setup-airman` once in each repo before any command.** It records where specs and tickets live, where the glossary and ADRs live, and how to test, typecheck, lint, and run the app. If any of its files are missing, the command stops and reminds you to run it first. See [Set up each repo once](#2-set-up-each-repo-once).
 
-Type a command, then describe the task in plain words, for example `/new-feature let users export invoices as CSV`. Commands run only when you type them.
+Type a command, then describe the task in plain words. Commands run only when you type them.
 
-| Command | What it does | Skills, in order |
+### [`/new-feature`](docs/commands/new-feature.md)
+
+Builds a brand-new feature. It reads your code first, then picks a size:
+
+| Size | When | Flow |
 | --- | --- | --- |
-| [`/new-feature`](docs/commands/new-feature.md) | <ul><li>Builds a brand-new feature</li><li>Sizes it first: small, medium, or large</li><li>Small: builds it test-first, runs the repo's checks, gets a review</li><li>Medium: one short plan you approve, then the same build</li><li>Large: interviews you, writes a spec and tickets with real-world test cases, reviews them with you once, then builds when you say so</li></ul> | **Small, medium:** `tdd` → `code-review`<br />**Large:** `grilling` + `domain-modeling` → `to-spec` → `to-tickets` → `implement`<br />**All:** → `repo-memory` |
+| **Small** | One or two files, an obvious approach | Build → review |
+| **Medium** | More files, still a clear approach, fits in one session | Plan you approve → build → review → real-world tests |
+| **Large** | A new data model or interface, a real design choice, or more than one session | Interview → spec and tickets → one review → build → real-world tests → review |
 
-> [!NOTE]
-> When a command writes tickets, build them with the `implement` skill: `/implement docs/work/<slug>`.
+What each skill does along the way:
+
+| Step | Skill | Its role | Small | Medium | Large |
+| --- | --- | --- | :-: | :-: | :-: |
+| Interview | `grilling` | Asks you questions, each with a recommended answer, until you agree on what to build | | | ● |
+| Interview | `domain-modeling` | Writes new terms to `GLOSSARY.md` and hard-to-reverse decisions to ADRs | | | ● |
+| Plan | `to-spec` | Turns the interview into `spec.md`, including where the feature gets tested | | | ● |
+| Plan | `to-tickets` | Splits the spec into end-to-end tickets with blocking edges, plus a last ticket listing what must be proven | | | ● |
+| Build | `implement` | Builds the tickets in order, runs the checks, then expands and runs the real-world test cases | | | ● |
+| Build | `tdd` | Writes a failing test first, then only the code to pass it, where a cheap test path exists | ● | ● | ● |
+| Review | `code-review` | Checks the diff in a fresh context against your standards and your request, and fixes the clear findings | ● | ● | ● |
+| Remember | `repo-memory` | Proposes lessons and taste notes, and keeps only the ones you approve | ● | ● | ● |
+
+You step in at the medium plan, the interview and the one plan review on large work, and the real-world test cases when you run them yourself. Large work asks "build now?" after the review. Say later, and build it any time with `/implement docs/work/<slug>`.
 
 ## Skills
 
