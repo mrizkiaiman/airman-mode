@@ -57,17 +57,17 @@ State the verdict and the reason in one line, then go on. Don't wait for a confi
 ## 2b. Medium path
 
 1. **Trace** and **settle the shape**, as in the small path.
-2. **Plan in the chat.** Write a short plan, no more than about 15 lines: the shape you chose, the steps in order, the modules or areas each step touches, and **what must be proven** on the running app: two to five lines, one per case, including at least one negative case, such as "Viewer can't export invoices". No steps yet. Don't write a spec or ticket files.
+2. **Plan in the chat.** Write a short plan, no more than about 15 lines: the shape you chose, the steps in order, the modules or areas each step touches, and the **acceptance criteria** on the running app: two to five lines numbered `AC 1`, `AC 2`, written from the user's side, including at least one negative case, such as "AC 3 · Viewer can't export invoices". No test steps yet. Don't write a spec or ticket files.
 3. **One approval.** Ask the user to approve or change the plan. This is the only stop before code.
 4. **Build and verify.** Follow **Build, verify, review** below, one plan step at a time.
-5. **Real-world test cases.** Now that the feature exists, expand each approved line into a test case: setup from `verify.md`, bullet steps with one action each and concrete data, and an `Expected:` line with the exact text or values from the app you built. Keep each approved line as it was; don't reword, weaken, or drop one. Then run them on the running app, or, if `verify.md` says `Real-world tests run by: me`, give the user the checklist and wait for their result. A failed case gets fixed, then rerun.
+5. **Real-world test cases.** Now that the feature exists, write test cases that prove every approved AC: each with `Proves: AC n`, setup from `verify.md`, bullet steps with one action each and concrete data, and an `Expected:` line with the exact text or values from the app you built. Don't reword, weaken, or drop an approved AC. Then run them on the running app, or, if `verify.md` says `Real-world tests run by: me`, give the user the checklist and wait for their result. A failed case gets fixed, then rerun.
 
 ## 2c. Large path
 
 1. **Grill.** Use the `grilling` skill until you and the user share an understanding of the feature. When new domain terms or hard-to-reverse decisions come up, use the `domain-modeling` skill to record them.
 2. **Spec.** Use the `to-spec` skill to write the spec to the tracker (for local markdown, `docs/work/<slug>/spec.md`). Tell it this command reviews the plan as a whole, so it doesn't stop to check the test seams on its own.
 3. **Tickets.** Use the `to-tickets` skill the same way, without its own quiz. It writes the build tickets with `Blocked by` edges, and a last ticket with the real-world test cases.
-4. **Review the plan once.** Show, in one message: the spec in a few lines with the test seams, every ticket with its blocking edges, the real-world test cases one line each, and who runs them (`Tested by`). Ask the user to approve or change any of it. Apply changes to the files and show only what changed. This is the only approval for the plan.
+4. **Review the plan once.** Show, in one message: the spec in a few lines with the test seams, every ticket with its blocking edges and its acceptance criteria, the real-world test case that proves each AC, who runs them (`Tested by`), and `Uncovered AC: none`. Ask the user to approve or change any of it. Apply changes to the files and show only what changed. This is the only approval for the plan.
 5. **Build now or later.** Ask whether to build now. If yes, run the `implement` skill on `docs/work/<slug>` in this session. If not, stop and give the user `/implement docs/work/<slug>` to run later.
 
 ## Build, verify, review

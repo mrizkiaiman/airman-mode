@@ -16,14 +16,14 @@ Treat the text after `/implement` as what to build: a work folder (`docs/work/<s
 
 ## Steps
 
-1. **Load the work.** Read the spec and every ticket. Build the task graph from the `Blocked by` edges, and find the **frontier**: the `open` tickets whose blockers are all `done`. If you were given a single ticket, the work is that ticket alone; state its title before starting.
+1. **Load the work.** Read the spec and every ticket. If the work folder has no real-world tests ticket, write one first, the way the `to-tickets` skill describes, with a case for every acceptance criterion not marked `(tdd)`, and show it to the user before building. Build the task graph from the `Blocked by` edges, and find the **frontier**: the `open` tickets whose blockers are all `done`. If you were given a single ticket, the work is that ticket alone; state its title before starting.
 
 2. **Branch.** If you're on the default branch, create one branch for the whole work folder, named after its slug (for example `feature/<slug>`), and switch to it.
 
 3. **Work the frontier.** For each frontier ticket, lowest number first:
    1. **Claim** it, the way `issue-tracker.md` says (for local markdown, `Status: in-progress`), before writing code.
    2. **Build** it with the `tdd` skill, at the seams the spec agreed on: one failing test, then only the code to pass it.
-   3. **Verify** it. Run the typecheck and the single test file often while working. Check every acceptance criterion in the ticket.
+   3. **Verify** it. Run the typecheck and the single test file often while working. Check every acceptance criterion in the ticket and tick the ones that hold. An AC marked `(tdd)` needs a passing test that proves it.
    4. **Close** it the way `issue-tracker.md` says (for local markdown, `Status: done` plus a one-line note under `## Comments`), and commit.
 
    Closing a ticket can unblock others. Recompute the frontier after each one, and continue until it is empty.
@@ -34,8 +34,8 @@ Treat the text after `/implement` as what to build: a work folder (`docs/work/<s
    3. Start the app with that setup.
    4. If `Tested by: agent`, run each case on the running app the way `verify.md` describes, step by step. Tick a case that matches its `Expected:` line, and add one line under it saying what you saw. Never tick a case because a unit test passed. If you can't run a case, such as one that needs a real device, leave it unticked, say why, and hand it to the user.
    5. If `Tested by: me`, tell the user the app is ready to test, how to start it, and the path to the ticket, then wait. The user ticks the boxes and reports failures in the chat.
-   6. For each failed case, add `❌ <what happened> → <NN>-fix-<slug>` under it, write that fix ticket, build it like any other ticket, then rerun only the failed cases. Remove the ❌ line once a case passes.
-   7. Close the ticket when every box is ticked. The feature is done then.
+   6. For each failed case, untick the AC it proves in their build tickets, add `❌ <what happened> → <NN>-fix-<slug>` under it, write that fix ticket, build it like any other ticket, then rerun only the failed cases. Remove the ❌ line once a case passes.
+   7. Close the ticket when every box is ticked and every AC across the build tickets is ticked again. The feature is done then.
 
    **Parallel tickets:** frontier tickets don't depend on each other. If your tool has subagents, you may give each frontier ticket to its own subagent with a fresh context. Brief it with paths to the spec, the ticket, `verify.md`, and the lessons and taste files that exist, instead of pasting their text, and have it report back only the result and the commits. Without subagents, build the tickets one at a time.
 

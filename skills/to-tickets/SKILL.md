@@ -37,7 +37,9 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges** — the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
-**Always add one last ticket: Real-world test cases.** It is blocked by every other ticket, and holds a checklist of what must be proven on the real, running app, in the template below. Write each case now as **one line**: what must be true, from the user's side, such as "Viewer can't export invoices". Cover the main flows, then at least one negative case (permissions, invalid input) and one edge case (empty data, special characters, limits). Don't write steps yet: the `implement` skill adds them after the feature is built, when the real labels, URLs, and flows exist. Set `Tested by` from the `Real-world tests run by` line in `verify.md`, unless the user picked otherwise for this feature.
+Give each build ticket its **acceptance criteria (AC)**, numbered by ticket: `AC 01.1`, `AC 01.2`, `AC 02.1`. Write each one from the user's side, so it can be checked on the running app. When a criterion can only be seen in code, such as "the query uses the index", mark it `(tdd)`: an automated test proves it instead.
+
+**Always add one last ticket: Real-world test cases.** Every work folder has exactly one. It is blocked by every other ticket, and holds a checklist of what must be proven on the real, running app, in the template below. Write each case now as **one line**: what must be true, from the user's side, such as "Viewer can't export invoices", followed by `Proves:` and the AC it proves. One case can prove several AC. **Every AC not marked `(tdd)` must be proven by at least one case.** Before showing the plan, list any AC no case proves, and add cases until that list is empty. Cover the main flows, then at least one negative case (permissions, invalid input) and one edge case (empty data, special characters, limits). Don't write steps yet: the `implement` skill adds them after the feature is built, when the real labels, URLs, and flows exist. Set `Tested by` from the `Real-world tests run by` line in `verify.md`, unless the user picked otherwise for this feature.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change — rename a column, retype a shared symbol — whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket — green is promised only there.
 
@@ -49,14 +51,15 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
-Then show the real-world test cases, one line each, and who will run them (`Tested by`).
+Under each ticket, show its AC and the test case that proves each one. Then show who will run the test cases (`Tested by`), and end with `Uncovered AC: none`.
 
 Ask the user:
 
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct — does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
-- Do the test cases cover what they'd check by hand, and should the user or the agent run them?
+- Are the AC what they'd accept, and does each test case prove the AC it claims?
+- Should the user or the agent run the test cases?
 
 Iterate until the user approves the breakdown.
 
@@ -102,8 +105,8 @@ What this ticket deliberately leaves for another ticket, so the work doesn't spr
 
 ## Acceptance criteria
 
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
+- [ ] **AC <NN>.1** · <what the user can do or see when this ticket is done>
+- [ ] **AC <NN>.2** · <...> (tdd)
 
 ## Comments
 
@@ -125,16 +128,16 @@ Filled in by `implement` before testing.
 
 ## Checklist
 
-- [ ] **TC1 · <what must be true, in one line>**
-- [ ] **TC2 · <negative case>** (negative)
-- [ ] **TC3 · <edge case>** (edge)
+- [ ] **TC1 · <what must be true, in one line>** · Proves: AC 01.1
+- [ ] **TC2 · <negative case>** (negative) · Proves: AC 02.1
+- [ ] **TC3 · <edge case>** (edge) · Proves: AC 01.2, AC 01.3
 
 </real-world-tests-template>
 
 After the build, `implement` fills in Setup and expands each line in place into steps and an `Expected:` line:
 
 ```markdown
-- [ ] **TC2 · Viewer can't export invoices** (negative)
+- [ ] **TC2 · Viewer can't export invoices** (negative) · Proves: AC 02.1
   - Log in as viewer@acme.test
   - Go to Invoices
   - Expected: no "Export CSV" button, and `/api/invoices/export` returns 403
@@ -172,8 +175,8 @@ What this ticket deliberately leaves for another ticket.
 
 ## Acceptance criteria
 
-- [ ] Criterion 1
-- [ ] Criterion 2
+- [ ] **AC <NN>.1** · Criterion, from the user's side
+- [ ] **AC <NN>.2** · Criterion only code can show (tdd)
 
 ## Blocked by
 

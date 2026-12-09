@@ -72,21 +72,21 @@ It states the verdict and the reason in one line and keeps going. Say "treat thi
 
 **a. Trace and settle the shape**, as in the small path.
 
-**b. Plan in the chat.** About 15 lines at most: the shape, the steps in order, what each step touches, and two to five lines of what must be proven on the running app, such as "Viewer can't export invoices". No steps for those yet, and no spec or ticket files.
+**b. Plan in the chat.** About 15 lines at most: the shape, the steps in order, what each step touches, and two to five acceptance criteria, numbered `AC 1`, `AC 2`, such as "AC 3 · Viewer can't export invoices". No test steps yet, and no spec or ticket files.
 
 **c. You approve once.** Change anything you like. This is the only stop before code.
 
 **d. Build, verify, review**, one plan step at a time.
 
-**e. Real-world test cases.** Now that the feature exists, each approved line becomes a test case with steps and an exact `Expected:` line, then gets run on the running app. If `verify.md` says you run them, it hands you the checklist.
+**e. Real-world test cases.** Now that the feature exists, it writes test cases that prove every approved AC, each with `Proves: AC n`, steps, and an exact `Expected:` line, then runs them on the running app. If `verify.md` says you run them, it hands you the checklist.
 
 ### 5. Large path
 
 **a. Grill.** `grilling` interviews you in rounds until you share an understanding. Each question comes with a recommended answer. If new terms or hard-to-reverse decisions come up, `domain-modeling` records them in `GLOSSARY.md` and ADRs.
 
-**b. Spec and tickets.** `to-spec` writes `docs/work/<slug>/spec.md`, including where the feature will be tested (the seams). `to-tickets` splits it into thin end-to-end tickets in `docs/work/<slug>/issues/`, each with its blocking edges, and adds a last ticket with the [real-world test cases](#real-world-test-cases).
+**b. Spec and tickets.** `to-spec` writes `docs/work/<slug>/spec.md`, including where the feature will be tested (the seams). `to-tickets` splits it into thin end-to-end tickets in `docs/work/<slug>/issues/`, each with its blocking edges and numbered acceptance criteria (`AC 01.1`), and adds a last ticket with the [real-world test cases](#real-world-test-cases) that prove them.
 
-**c. One plan review.** You see everything in one message: the spec in a few lines with its seams, every ticket with its blocking edges, the real-world test cases, and who runs them. Approve it or change any part. This is the only approval for the plan.
+**c. One plan review.** You see everything in one message: the spec in a few lines with its seams, every ticket with its blocking edges and AC, the test case that proves each AC, who runs them, and `Uncovered AC: none`. Approve it or change any part. This is the only approval for the plan.
 
 **d. Build now or later.** Say yes and it runs [`implement`](../skills.md#implement) in the same session. Say later and it stops with the command to run: `/implement docs/work/<slug>`.
 
@@ -108,9 +108,11 @@ At the very end, once per feature, `repo-memory` proposes lessons and taste entr
 
 Large features end with one extra ticket, always last and blocked by every other ticket. It holds a checklist of cases to run on the real, running app. Unit and integration tests from `tdd` don't count here.
 
+Each case says which acceptance criteria it proves. Every AC in the build tickets must be proven by at least one case, except an AC marked `(tdd)`, which only code can show and an automated test proves instead.
+
 It's written in two passes:
 
-- **Before the build**, `to-tickets` writes each case as one line of what must be proven. You approve that list at the plan review, so what counts as done is settled before any code.
+- **Before the build**, `to-tickets` writes each case as one line, with `Proves:` and its AC. You approve the AC and the cases together at the plan review, so what counts as done is settled before any code.
 - **After the build**, `implement` expands each line in place into steps and an exact `Expected:` line, using the real labels and URLs of what it built. It can't reword, weaken, or drop an approved line.
 
 Before the build:
@@ -118,8 +120,8 @@ Before the build:
 ```markdown
 ## Checklist
 
-- [ ] **TC1 · Owner can export all invoices**
-- [ ] **TC2 · Viewer can't export invoices** (negative)
+- [ ] **TC1 · Owner can export all invoices** · Proves: AC 01.1
+- [ ] **TC2 · Viewer can't export invoices** (negative) · Proves: AC 02.1
 ```
 
 After the build, ready to run:
@@ -140,15 +142,26 @@ Run on the real, running app with realistic data. Unit and integration tests fro
 
 ## Checklist
 
-- [ ] **TC1 · Export all invoices**
+- [ ] **TC1 · Export all invoices** · Proves: AC 01.1
   - Go to Invoices
   - Click "Export CSV"
   - Expected: `invoices-<today>.csv`, 12 rows plus a header
 
-- [ ] **TC2 · Viewer can't export** (negative)
+- [ ] **TC2 · Viewer can't export** (negative) · Proves: AC 02.1
   - Log in as viewer@acme.test
   - Expected: no "Export CSV" button, and `/api/invoices/export` returns 403
 ```
+
+The AC live in the build tickets:
+
+```markdown
+## Acceptance criteria
+
+- [ ] **AC 01.1** · Owner can download all invoices as one CSV file
+- [ ] **AC 01.2** · The export streams rows instead of loading them all (tdd)
+```
+
+A failed case unticks the AC it proves until the fix passes.
 
 - **Who runs it** comes from `Real-world tests run by` in `verify.md`. You can change it for one feature at the plan review.
 - **A ticked box means pass.** There's no results table to fill in.

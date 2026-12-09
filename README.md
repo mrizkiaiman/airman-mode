@@ -136,10 +136,10 @@ Type a command, then describe the task in plain words. Commands run only when yo
 <tr>
 <td valign="top"><b>Medium</b><br />More files, still a clear approach, fits in one session</td>
 <td><ol>
-<li><b>Plan</b> in the chat: the shape, the steps, and what must be proven. 👤 You approve it once.</li>
+<li><b>Plan</b> in the chat: the shape, the steps, and the acceptance criteria. 👤 You approve it once.</li>
 <li><b>Build</b> with <code>tdd</code>, step by step</li>
 <li><b>Review</b> with <code>code-review</code></li>
-<li><b>Real-world tests</b>: each "must prove" line becomes steps, run on the running app by the agent or 👤 you</li>
+<li><b>Real-world tests</b>: test cases that prove each acceptance criterion, run on the running app by the agent or 👤 you</li>
 </ol></td>
 </tr>
 <tr>
@@ -147,10 +147,10 @@ Type a command, then describe the task in plain words. Commands run only when yo
 <td><ol>
 <li><b>Interview</b> with <code>grilling</code> until 👤 you agree on what to build. <code>domain-modeling</code> records new terms and hard-to-reverse decisions.</li>
 <li><b>Spec</b> with <code>to-spec</code>: <code>docs/work/&lt;slug&gt;/spec.md</code>, including where it gets tested</li>
-<li><b>Tickets</b> with <code>to-tickets</code>: end-to-end tickets with blocking edges, plus a last ticket listing what must be proven</li>
-<li><b>One review</b>: 👤 you approve spec, tickets, and test list together, then build now or later</li>
+<li><b>Tickets</b> with <code>to-tickets</code>: end-to-end tickets with blocking edges and acceptance criteria, plus a last ticket of test cases, each naming the criteria it proves</li>
+<li><b>One review</b>: 👤 you approve spec, tickets, criteria, and test cases together, then build now or later</li>
 <li><b>Build</b> with <code>implement</code>: ticket by ticket, each test-first with <code>tdd</code>, then the full checks</li>
-<li><b>Real-world tests</b>: the "must prove" list becomes steps, run by the agent or 👤 you. Failures become fix tickets.</li>
+<li><b>Real-world tests</b>: each test case gets its steps and runs on the running app, by the agent or 👤 you. Failures become fix tickets.</li>
 <li><b>Review</b> with <code>code-review</code></li>
 </ol></td>
 </tr>
