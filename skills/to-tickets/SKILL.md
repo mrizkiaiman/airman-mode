@@ -37,6 +37,8 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges** — the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
+**Always add one last ticket: Real-world test cases.** It is blocked by every other ticket, and holds a checklist of cases to run on the real, running app, in the template below. Write each case so anyone can follow it without having seen the feature: one action per bullet, concrete data, and an `Expected:` line with exact text, values, or file names you can check. Cover the main flows, then at least one negative case (permissions, invalid input) and one edge case (empty data, special characters, limits). Take the setup steps from `docs/agents/verify.md`. Set `Tested by` from the `Real-world tests run by` line in `verify.md`, unless the user picked otherwise for this feature.
+
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change — rename a column, retype a shared symbol — whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket — green is promised only there.
 
 ### 4. Quiz the user
@@ -47,13 +49,18 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
+Then show the real-world test cases, one line each, and who will run them (`Tested by`).
+
 Ask the user:
 
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct — does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
+- Do the test cases cover what they'd check by hand, and should the user or the agent run them?
 
 Iterate until the user approves the breakdown.
+
+If the calling command runs one combined review of the spec and tickets (as `/new-feature` does), skip this quiz: write the tickets and hand the breakdown back to the command, which shows it once with the spec.
 
 ### 5. Publish the tickets to the configured tracker
 
@@ -73,9 +80,25 @@ Do NOT close or modify any parent issue.
 Status: open
 Blocked by: <NN>, <NN>
 
+## Context
+
+One or two sentences on why this ticket exists, and a link to the spec section it comes from.
+
 ## What to build
 
 The end-to-end behaviour this ticket makes work, from the user's perspective — not a layer-by-layer implementation list.
+
+## Decisions
+
+The decisions from the spec or ADRs that apply to this ticket, one bullet each. Omit the section when none apply.
+
+## Touches
+
+The modules or areas involved, by name, such as "share dialog" or "documents API". No file paths.
+
+## Out of scope
+
+What this ticket deliberately leaves for another ticket, so the work doesn't spread.
 
 ## Acceptance criteria
 
@@ -86,6 +109,36 @@ The end-to-end behaviour this ticket makes work, from the user's perspective —
 
 </local-ticket-template>
 
+<real-world-tests-template>
+
+# <NN> — Real-world test cases
+
+Status: open
+Blocked by: <every other ticket>
+Tested by: <me | agent>
+
+Run on the real, running app with realistic data. Unit and integration tests from `tdd` don't count here.
+
+## Setup
+
+- <how to start the app and reset or seed data>
+- <which account to log in as>
+
+## Checklist
+
+- [ ] **TC1 · <what the user does, in a few words>**
+  - <step>
+  - <step>
+  - Expected: <exact text, value, or file name you can check>
+
+- [ ] **TC2 · <negative or edge case>** (negative)
+  - <step>
+  - Expected: <...>
+
+</real-world-tests-template>
+
+There is no results section. A ticked box means the case passed. When a case fails, the agent adds one line under it, `❌ <what happened> → <fix ticket>`, and removes that line once the case passes on a rerun. Who ran it and when comes from the git history of the file.
+
 Omit the `Blocked by` line when nothing gates the ticket. `Status` is `open`, `in-progress`, or `done`.
 
 <issue-template>
@@ -94,9 +147,25 @@ Omit the `Blocked by` line when nothing gates the ticket. `Status` is `open`, `i
 
 A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
 
+## Context
+
+Why this ticket exists, and a link to the spec.
+
 ## What to build
 
 The end-to-end behaviour this ticket makes work, from the user's perspective — not layer-by-layer implementation.
+
+## Decisions
+
+Decisions from the spec or ADRs that apply here. Omit when none apply.
+
+## Touches
+
+Modules or areas involved, by name. No file paths.
+
+## Out of scope
+
+What this ticket deliberately leaves for another ticket.
 
 ## Acceptance criteria
 
@@ -108,6 +177,8 @@ The end-to-end behaviour this ticket makes work, from the user's perspective —
 - A reference to each blocking ticket, or "None — can start immediately".
 
 </issue-template>
+
+On a real tracker, publish the real-world test cases as the last issue, with the same body as the local template.
 
 In either form, avoid specific file paths or code snippets — they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
 

@@ -90,7 +90,7 @@ It reads the repo, asks where tickets live and how to test and run the app, then
 /new-feature let users export invoices as CSV
 ```
 
-It sizes the work, then either builds it test-first or plans it into a spec and tickets. See [`/new-feature`](docs/commands/new-feature.md).
+It sizes the work as small, medium, or large. Small work is built right away, medium work after one short plan, and large work after one review of its spec and tickets. See [`/new-feature`](docs/commands/new-feature.md).
 
 ### 4. Keep it current
 
@@ -102,12 +102,12 @@ To remove one skill, run `npx skills remove <name> --global`.
 
 ## How it works
 
-Start with `/new-feature`. Small work ends in verified commits. Large work ends in a spec and tickets, which the `implement` skill then builds.
+Start with `/new-feature`. Small and medium work end in verified commits. Large work becomes a spec and tickets, ending with a checklist of real-world test cases. After one review, the `implement` skill builds it and runs the checklist.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/how-it-works-dark.svg">
-    <img src="assets/diagrams/how-it-works-light.svg" width="760" alt="Idea goes to /new-feature. Small work ends in verified commits. Large work becomes a spec and tickets in docs/work/, which the implement skill builds into verified commits.">
+    <img src="assets/diagrams/how-it-works-light.svg" width="760" alt="Idea goes to /new-feature. Small or medium work ends in verified commits. Large work becomes a spec, tickets, and real-world test cases in docs/work/, which the implement skill builds into verified commits.">
   </picture>
 </p>
 
@@ -122,7 +122,7 @@ Type a command, then describe the task in plain words, for example `/new-feature
 
 | Command | What it does | Skills, in order |
 | --- | --- | --- |
-| [`/new-feature`](docs/commands/new-feature.md) | <ul><li>Builds a brand-new feature</li><li>Sizes it first: small or large</li><li>Small: builds it test-first, runs the repo's checks, gets a review</li><li>Large: interviews you, writes a spec, splits it into tickets, then stops</li></ul> | **Small:** `tdd` → `code-review`<br />**Large:** `grilling` + `domain-modeling` → `to-spec` → `to-tickets`<br />**Both:** → `repo-memory` |
+| [`/new-feature`](docs/commands/new-feature.md) | <ul><li>Builds a brand-new feature</li><li>Sizes it first: small, medium, or large</li><li>Small: builds it test-first, runs the repo's checks, gets a review</li><li>Medium: one short plan you approve, then the same build</li><li>Large: interviews you, writes a spec and tickets with real-world test cases, reviews them with you once, then builds when you say so</li></ul> | **Small, medium:** `tdd` → `code-review`<br />**Large:** `grilling` + `domain-modeling` → `to-spec` → `to-tickets` → `implement`<br />**All:** → `repo-memory` |
 
 > [!NOTE]
 > When a command writes tickets, build them with the `implement` skill: `/implement docs/work/<slug>`.
@@ -139,7 +139,7 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 | --- | --- | --- |
 | `grilling` | <ul><li>Interviews you in rounds until you agree on a plan</li><li>Every question comes with a recommended answer</li><li>Looks up facts in the code and docs itself</li></ul> | `/new-feature` |
 | `to-spec` | <ul><li>Turns the conversation into a spec, no new interview</li><li>Covers the problem, solution, user stories, and test seams</li><li>Saves it to the tracker, by default `docs/work/<slug>/spec.md`</li></ul> | `/new-feature` |
-| `to-tickets` | <ul><li>Splits a spec into thin end-to-end tickets</li><li>Each ticket lists the tickets that block it</li><li>One file per ticket in `docs/work/<slug>/issues/`</li></ul> | `/new-feature` |
+| `to-tickets` | <ul><li>Splits a spec into thin end-to-end tickets</li><li>Each ticket lists the tickets that block it</li><li>Ends with a checklist of real-world test cases, run by you or the agent</li></ul> | `/new-feature` |
 | `wayfinder` | <ul><li>Plans work too big for one session</li><li>Builds a map of decision tickets: research, prototype, interview, or task</li><li>Settles one ticket per session until the way is clear</li></ul> | On its own |
 | `domain-modeling` | <ul><li>Challenges vague or conflicting terms</li><li>Writes agreed terms to `GLOSSARY.md`</li><li>Records hard-to-reverse decisions as ADRs</li></ul> | `/new-feature`, `wayfinder`, `improve-codebase-architecture` |
 | `prototype` | <ul><li>Builds throwaway code to answer one design question</li><li>A logic demo for a state model, or switchable UI variants</li><li>Keeps the decision, not the code</li></ul> | `wayfinder` |
@@ -153,7 +153,7 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
-| `implement` | <ul><li>Builds tickets in dependency order</li><li>Per ticket: claim, build test-first, check criteria, close, commit</li><li>Ends with the full checks and a fresh-context review</li></ul> | Run it after `/new-feature` |
+| `implement` | <ul><li>Builds tickets in dependency order</li><li>Per ticket: claim, build test-first, check criteria, close, commit</li><li>Ends with the full checks, the real-world test cases, and a fresh-context review</li></ul> | `/new-feature`, or run it yourself |
 | `tdd` | <ul><li>One failing test, then only the code to pass it</li><li>Tests only at seams agreed with you up front</li><li>Refactoring waits for the review</li></ul> | `/new-feature`, `implement` |
 | `code-review` | <ul><li>Reviews a diff in a fresh context</li><li>Checks it against the repo's coding standards</li><li>Checks it against the spec or ticket</li></ul> | `/new-feature`, `implement` |
 | `codebase-design` | <ul><li>Shared vocabulary for designing modules</li><li>Depth, interfaces, seams, and adapters</li><li>Used when the shape of the code is in question</li></ul> | `tdd`, `improve-codebase-architecture` |

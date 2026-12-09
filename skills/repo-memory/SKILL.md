@@ -66,7 +66,9 @@ The area before the colon in `lessons.md` is a module, a feature, or a concern s
 2. Keep at most three candidates per file. Fewer is better. When nothing qualifies, say "No new lessons or taste" in one line and stop.
 3. Show each candidate as the exact line you would write, numbered, with its target file.
 4. For a taste candidate with no stated reason, ask the user for one sentence on why. Don't invent the reason.
-5. Wait for the user to approve, edit, or drop each one. Silence or a new topic is not approval.
+5. Wait for the user to approve, edit, or drop each one. Offer "approve all" as a one-word answer. Silence or a new topic is not approval.
+
+Run at most once per piece of work. When a command already ran this skill for the same work in this session, don't propose again.
 
 When the user asked for the entry directly ("remember that we never..."), that is the approval. Show the line, then write it.
 

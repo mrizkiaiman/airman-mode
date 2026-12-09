@@ -140,7 +140,19 @@ The domain-modeling skill creates them when a term or decision is settled.
 | Typecheck | `pnpm typecheck` |
 | Lint | `pnpm lint` |
 | Run the app | `pnpm dev` (http://localhost:3000) |
+| End-to-end tests | `pnpm test:e2e` |
 | CI | `.github/workflows/ci.yml` runs test, typecheck, and lint |
+
+## Real-world tests
+
+| Item | Value |
+| --- | --- |
+| Real-world tests run by | `agent` |
+| Reset and seed data | `pnpm db:reset && pnpm db:seed` |
+| Test accounts | owner@acme.test, viewer@acme.test (password in `.env.example` as `SEED_PASSWORD`) |
+| Required env vars | `DATABASE_URL`, `STRIPE_KEY` (see `.env.example`) |
+| Services | `docker compose up -d` |
+| How an agent exercises the app | Open http://localhost:3000 in a browser tool and log in as owner |
 
 Run the single-file test often while working, and the full set before each commit.
 ```

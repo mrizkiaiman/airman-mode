@@ -1,6 +1,6 @@
 # `/new-feature`
 
-Builds a brand-new feature. It first decides whether the work is **small** or **large**. A small feature gets built and verified right away. A large one gets planned into a spec and tickets, and then the command stops.
+Builds a brand-new feature. It first sizes the work as **small**, **medium**, or **large**. Small work gets built right away. Medium work gets a short plan you approve once, then gets built. Large work gets planned into a spec and tickets, reviewed with you once, and built when you say so.
 
 ```text
 /new-feature <what you want, in your own words>
@@ -28,93 +28,152 @@ With no description, it asks what you want to build.
 
 ```mermaid
 flowchart TD
-    A[Read repo config] --> B{Size the work}
-    B -- small --> S1[Trace the code]
-    S1 --> S2[Settle the shape]
-    S2 --> S3[Build]
-    S3 --> S4[Verify]
-    S4 --> S5[Review in a fresh context]
-    S5 --> S6([Commits on a branch])
+    A[Check skills and setup] --> B{Size the work}
+    B -- small --> S1[Trace and settle the shape]
+    S1 --> BV[Build, verify, review]
+    B -- medium --> M1[Short plan in the chat]
+    M1 --> M2{You approve once}
+    M2 --> BV
+    BV --> DONE([Commits on a branch])
     B -- large --> L1[Grill]
-    L1 --> L2[Write the spec]
-    L2 --> L3[Split into tickets]
-    L3 --> L4([Stop: review tickets, then /implement])
+    L1 --> L2[Spec and tickets]
+    L2 --> L3{One plan review}
+    L3 --> L4{Build now?}
+    L4 -- yes --> I[implement]
+    I --> DONE
+    L4 -- later --> STOP([Stop: run /implement later])
 ```
 
-### 1. Read repo config
+### 1. Check skills and setup
 
-First it checks that [`/setup-airman`](../setup.md) has run: `docs/agents/issue-tracker.md`, `glossary-and-decisions.md`, and `verify.md` must all exist. If any is missing, it names the missing files, reminds you to run `/setup-airman`, and stops.
+It checks that every skill it calls is installed, and that [`/setup-airman`](../setup.md) has run: `docs/agents/issue-tracker.md`, `glossary-and-decisions.md`, and `verify.md` must all exist. If anything is missing, it names it, tells you how to fix it, and stops.
 
 Then it reads `docs/agents/` and `GLOSSARY.md`, including `lessons.md` and, when the feature has UI or copy, `taste.md`.
 
 ### 2. Size the work
 
-The work is **small** when all of these are true:
+| Size | When | What happens |
+| --- | --- | --- |
+| **Small** | One or two files, an obvious approach, no new data model or public interface | Built right away |
+| **Medium** | A clear approach and nothing hard to change later, but more files or a few steps in order. Fits in one session | A short plan in the chat, one approval, then built |
+| **Large** | A new data model or public interface, a real design choice, or more than one session | Spec and tickets, one plan review, then built when you say so |
 
-- It touches one or two files.
-- The approach is obvious, with no real design choice to make.
-- It adds no new data model or public interface.
-
-Otherwise it is **large**. The command states its verdict and the reason in one line. You can override it ("treat this as small").
+It states the verdict and the reason in one line and keeps going. Say "treat this as medium" to switch paths.
 
 ### 3. Small path
 
 **a. Trace the code.** It reads the code the change touches and how it is called today.
 
-**b. Settle the shape.** Before writing logic, it decides on the data structures, function signatures, and how a caller will use them. A good shape makes the rest of the code obvious.
+**b. Settle the shape.** Before writing logic, it decides on the data structures, function signatures, and how a caller will use them.
 
-**c. Build.** It creates a branch if you're on `main`. Where a cheap test path exists, it writes the test first (`tdd`).
+**c. Build, verify, review.** See [Build, verify, review](#build-verify-review).
 
-**d. Verify.** It runs the single-file tests while working, then the full set from `verify.md`. If the feature has a visible surface, such as a page, an endpoint, or a CLI, it exercises that too. "Inconclusive" counts as a failure and gets reported.
+### 4. Medium path
 
-**e. Review.** `code-review` checks the diff in a fresh context against the repo's standards and your request. It fixes the findings it accepts, then commits in small units.
+**a. Trace and settle the shape**, as in the small path.
 
-**f. Remember.** `repo-memory` proposes lessons and taste entries from the session and writes only the ones you approve.
+**b. Plan in the chat.** About 15 lines at most: the shape, the steps in order, what each step touches, and two to five real-world test cases. No spec or ticket files.
 
-### 4. Large path
+**c. You approve once.** Change anything you like. This is the only stop before code.
+
+**d. Build, verify, review**, one plan step at a time, then the real-world test cases on the running app. If `verify.md` says you run them, it hands them to you.
+
+### 5. Large path
 
 **a. Grill.** `grilling` interviews you in rounds until you share an understanding. Each question comes with a recommended answer. If new terms or hard-to-reverse decisions come up, `domain-modeling` records them in `GLOSSARY.md` and ADRs.
 
-**b. Write the spec.** `to-spec` turns the conversation into `docs/work/<slug>/spec.md`. Before writing, it checks with you where the feature will be tested (the seams).
+**b. Spec and tickets.** `to-spec` writes `docs/work/<slug>/spec.md`, including where the feature will be tested (the seams). `to-tickets` splits it into thin end-to-end tickets in `docs/work/<slug>/issues/`, each with its blocking edges, and adds a last ticket with the [real-world test cases](#real-world-test-cases).
 
-**c. Split into tickets.** `to-tickets` breaks the spec into thin end-to-end slices in `docs/work/<slug>/issues/`. Each slice declares which tickets block it.
+**c. One plan review.** You see everything in one message: the spec in a few lines with its seams, every ticket with its blocking edges, the real-world test cases, and who runs them. Approve it or change any part. This is the only approval for the plan.
 
-**d. Remember.** `repo-memory` proposes entries for constraints or rejected options that came up in grilling and aren't ADRs. It writes only the ones you approve.
+**d. Build now or later.** Say yes and it runs [`implement`](../skills.md#implement) in the same session. Say later and it stops with the command to run: `/implement docs/work/<slug>`.
 
-**e. Stop.** You read the tickets. When they look right, build them with the [`implement`](../skills.md#implement) skill: `/implement docs/work/<slug>`.
+### Build, verify, review
+
+Used by the small and medium paths. `implement` does the same per ticket on the large path.
+
+- **Branch.** It creates `feature/<slug>` if you're on `main`.
+- **Build.** Where a cheap test path exists, it writes the test first (`tdd`).
+- **Verify.** It runs the single-file tests while working, then the full set from `verify.md`. If the feature has a visible surface, such as a page, an endpoint, or a CLI, it exercises that too. "Inconclusive" counts as a failure.
+- **Review.** `code-review` checks the diff in a fresh context against the repo's standards and your request. It fixes clear findings on its own and asks you only about findings that change behavior or need a judgment call.
+- **Commit** in small units, each one verified.
+
+### Remember
+
+At the very end, once per feature, `repo-memory` proposes lessons and taste entries and writes only the ones you approve. Answer "approve all" to take them all.
+
+## Real-world test cases
+
+Large features end with one extra ticket, always last and blocked by every other ticket. It holds a checklist of cases to run on the real, running app. Unit and integration tests from `tdd` don't count here.
+
+```markdown
+# 04 — Real-world test cases
+
+Status: open
+Blocked by: 01, 02, 03
+Tested by: me
+
+Run on the real, running app with realistic data. Unit and integration tests from `tdd` don't count here.
+
+## Setup
+
+- Run `pnpm db:reset && pnpm db:seed`, then `pnpm dev`
+- Log in as owner@acme.test (password in `.env.example` as `SEED_PASSWORD`)
+
+## Checklist
+
+- [ ] **TC1 · Export all invoices**
+  - Go to Invoices
+  - Click "Export CSV"
+  - Expected: `invoices-<today>.csv`, 12 rows plus a header
+
+- [ ] **TC2 · Viewer can't export** (negative)
+  - Log in as viewer@acme.test
+  - Expected: no "Export CSV" button, and `/api/invoices/export` returns 403
+```
+
+- **Who runs it** comes from `Real-world tests run by` in `verify.md`. You can change it for one feature at the plan review.
+- **A ticked box means pass.** There's no results table to fill in.
+- **A failed case:** if you're testing, say so in the chat in one sentence. The agent adds `❌ <what happened> → <fix ticket>` under the case, builds the fix, and asks you to rerun only that case.
+- **An agent tester** runs the app the way `verify.md` describes and notes what it saw. A passing unit test never ticks a box.
+- **The feature is done** when every box is ticked.
 
 ## What it writes
 
-| Path | Small | Large |
-| --- | --- | --- |
-| A branch with small commits | ✅ | — |
-| `docs/work/<slug>/spec.md` | — | ✅ |
-| `docs/work/<slug>/issues/NN-*.md` | — | ✅ |
-| Approved entries in `docs/agents/lessons.md` and `taste.md` | ✅ | ✅ |
+| Path | Small | Medium | Large |
+| --- | --- | --- | --- |
+| A branch with small commits | ✅ | ✅ | ✅ if built now |
+| `docs/work/<slug>/spec.md` | — | — | ✅ |
+| `docs/work/<slug>/issues/NN-*.md` | — | — | ✅ |
+| `docs/work/<slug>/issues/NN-real-world-tests.md` | — | — | ✅ |
+| Approved entries in `docs/agents/lessons.md` and `taste.md` | ✅ | ✅ | ✅ |
 
 ## Where it stops
 
-- After the size verdict, if you disagree.
+- If you disagree with the size and haven't said which path to take.
 - After grilling, until you confirm the shared understanding.
-- After the tickets are written. Large features never go straight to code.
+- At the medium plan or the large plan review, until you approve.
+- At "build now?", if you say later.
+- When you run the real-world test cases yourself, until you've ticked them.
 - Before any push or pull request.
 
 ## Skills it calls
 
 | Step | Skill |
 | --- | --- |
-| Small: build | [`tdd`](../skills.md#tdd) |
-| Small: review | [`code-review`](../skills.md#code-review) |
+| Build | [`tdd`](../skills.md#tdd) |
+| Review | [`code-review`](../skills.md#code-review) |
 | Large: grill | [`grilling`](../skills.md#grilling), [`domain-modeling`](../skills.md#domain-modeling) |
 | Large: spec | [`to-spec`](../skills.md#to-spec) |
 | Large: tickets | [`to-tickets`](../skills.md#to-tickets) |
-| Both: remember | [`repo-memory`](../skills.md#repo-memory) |
+| Large: build | [`implement`](../skills.md#implement) |
+| Remember | [`repo-memory`](../skills.md#repo-memory) |
 
 ## What you get back
 
-- **Small:** what was built, the shape it chose and why, how it was verified (with command output), and anything left open.
-- **Large:** the spec path, the ticket list with blocking edges, and the command to run next.
+- **Small and medium:** what was built, the shape it chose and why, how it was verified (with command output), the real-world test results, and anything left open.
+- **Large:** the spec path and the tickets, then either the `implement` report or the command to run next.
 
 ## Sources
 
-The small path follows poteto's [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md). The large path follows Matt Pocock's [`to-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec) and [`to-tickets`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets) flow.
+The small and medium paths follow poteto's [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md). The large path follows Matt Pocock's [`to-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec) and [`to-tickets`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets) flow.

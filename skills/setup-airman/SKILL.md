@@ -64,7 +64,17 @@ Propose a command for each check, taken from what exploration found:
 - Typecheck, where the language has one
 - Lint
 - Run the app, with its local URL if it serves one
+- End-to-end tests
 - CI: which workflow runs the checks
+
+Then the real-world tests block, also from what exploration found (`.env.example`, seed scripts, `docker-compose.yml`, existing e2e setup):
+
+- Who runs real-world test cases by default: the user (`me`) or the agent. Recommend `agent` when the agent can drive the app (a browser tool for pages, `curl` for an API, the shell for a CLI), and `me` otherwise.
+- Reset and seed data
+- Test accounts, with where their passwords live. Never write a password or secret into `verify.md`.
+- Required env vars, by name only
+- Services that must be running
+- How an agent exercises the app
 
 Ask the user to confirm or correct the list. When a check has no command, write `none` and name the gap in one line. A repo with no test, lint, or CI job is a finding worth fixing, not a neutral default.
 

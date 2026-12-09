@@ -14,7 +14,7 @@ Airman Mode rests on five ideas. Each section covers one.
 flowchart LR
     idea([Idea]) --> feature["/new-feature"]
     feature -- large --> tickets[("docs/work/<br/>spec + tickets")]
-    feature -- small --> done([Verified commits])
+    feature -- small or medium --> done([Verified commits])
     tickets --> implement["implement skill"]
     implement --> done
 ```

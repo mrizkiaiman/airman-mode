@@ -14,7 +14,7 @@ The issue tracker is described in `docs/agents/issue-tracker.md`. If that file i
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-Check with the user that these seams match their expectations.
+Check with the user that these seams match their expectations. When the calling command reviews the whole plan at once (as `/new-feature` does), skip this check and include the seams in the spec; the command shows them to the user with the tickets.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. For local markdown, that is `docs/work/<slug>/spec.md`.
 

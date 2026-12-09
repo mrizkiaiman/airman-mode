@@ -57,7 +57,7 @@ Turns the conversation so far into a spec, with no new interview: problem, solut
 
 ### to-tickets
 
-Splits a spec into thin vertical slices. Each one cuts through every layer end to end, and each declares which tickets block it.
+Splits a spec into thin vertical slices. Each one cuts through every layer end to end, and each declares which tickets block it. The last ticket is always a checklist of real-world test cases, run on the running app by you or the agent.
 
 **Output** `docs/work/<slug>/issues/NN-*.md` · **Used by** `/new-feature` · **Source** [Matt Pocock](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets)
 
@@ -89,9 +89,9 @@ Investigates a question against primary sources such as official docs, source co
 
 ### implement
 
-Builds a spec ticket by ticket from the frontier. It claims each ticket, builds it test-first, checks its acceptance criteria, closes it, and commits, then runs the full checks and a review in a fresh context. Frontier tickets can go to parallel subagents when the tool has them.
+Builds a spec ticket by ticket from the frontier. It claims each ticket, builds it test-first, checks its acceptance criteria, closes it, and commits, then runs the full checks, the real-world test cases on the running app, and a review in a fresh context. Frontier tickets can go to parallel subagents when the tool has them.
 
-**Use when** `/new-feature` has written tickets · **Run** `/implement docs/work/<slug>` · **Source** [Matt Pocock](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement), adapted
+**Used by** `/new-feature` when you say build now · **Run** `/implement docs/work/<slug>` to build later · **Source** [Matt Pocock](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement), adapted
 
 ### tdd
 

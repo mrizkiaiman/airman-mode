@@ -7,6 +7,7 @@ Specs and tickets for this repo live as markdown files in `docs/work/`, committe
 - One folder per piece of work: `docs/work/<slug>/`
 - The spec is `docs/work/<slug>/spec.md`
 - Tickets are one file each: `docs/work/<slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order. Never put several tickets in one file.
+- The last ticket is always `<NN>-real-world-tests.md`: the checklist of cases to run on the real app, blocked by every other ticket.
 - A wayfinding map, when there is one, is `docs/work/<slug>/map.md`
 - Notes for work that spans sessions, such as a bug hunt, go in `docs/work/<slug>/notes.md`
 
