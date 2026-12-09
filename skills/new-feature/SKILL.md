@@ -67,7 +67,7 @@ State the verdict and the reason in one line, then go on. Don't wait for a confi
 1. **Grill.** Use the `grilling` skill until you and the user share an understanding of the feature. When new domain terms or hard-to-reverse decisions come up, use the `domain-modeling` skill to record them.
 2. **Spec.** Use the `to-spec` skill to write the spec to the tracker (for local markdown, `docs/work/<slug>/spec.md`). Tell it this command reviews the plan as a whole, so it doesn't stop to check the test seams on its own.
 3. **Tickets.** Use the `to-tickets` skill the same way, without its own quiz. It writes the build tickets with `Blocked by` edges, and a last ticket with the real-world test cases.
-4. **Review the plan once.** Show, in one message: the spec in a few lines with the test seams, every ticket with its blocking edges and its acceptance criteria, the real-world test case that proves each AC, who runs them (`Tested by`), and `Uncovered AC: none`. Ask the user to approve or change any of it. Apply changes to the files and show only what changed. This is the only approval for the plan.
+4. **Review the plan once.** Show, in one message: the spec in a few lines with the test seams, every ticket with its blocking edges and its acceptance criteria, with the real-world tests ticket listed last, the test case that proves each AC, who runs them (`Tested by`), and `Uncovered AC: none`. Ask the user to approve or change any of it. Apply changes to the files and show only what changed. This is the only approval for the plan.
 5. **Build now or later.** Ask whether to build now. If yes, run the `implement` skill on `docs/work/<slug>` in this session. If not, stop and give the user `/implement docs/work/<slug>` to run later.
 
 ## Build, verify, review

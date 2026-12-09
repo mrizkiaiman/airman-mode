@@ -34,7 +34,7 @@ Treat the text after `/implement` as what to build: a work folder (`docs/work/<s
    3. Start the app with that setup.
    4. If `Tested by: agent`, run each case on the running app the way `verify.md` describes, step by step. Tick a case that matches its `Expected:` line, and add one line under it saying what you saw. Never tick a case because a unit test passed. If you can't run a case, such as one that needs a real device, leave it unticked, say why, and hand it to the user.
    5. If `Tested by: me`, tell the user the app is ready to test, how to start it, and the path to the ticket, then wait. The user ticks the boxes and reports failures in the chat.
-   6. For each failed case, untick the AC it proves in their build tickets, add `❌ <what happened> → <NN>-fix-<slug>` under it, write that fix ticket, build it like any other ticket, then rerun only the failed cases. Remove the ❌ line once a case passes.
+   6. For each failed case, untick the AC it proves in their build tickets, add `❌ <what happened> → <NN>-fix-<slug>` under it, write that fix ticket under the test ticket's current number and move the test ticket to the next number so it stays last, build it like any other ticket, then rerun only the failed cases. Remove the ❌ line once a case passes.
    7. Close the ticket when every box is ticked and every AC across the build tickets is ticked again. The feature is done then.
 
    **Parallel tickets:** frontier tickets don't depend on each other. If your tool has subagents, you may give each frontier ticket to its own subagent with a fresh context. Brief it with paths to the spec, the ticket, `verify.md`, and the lessons and taste files that exist, instead of pasting their text, and have it report back only the result and the commits. Without subagents, build the tickets one at a time.
@@ -47,14 +47,14 @@ Treat the text after `/implement` as what to build: a work folder (`docs/work/<s
 
 ## Stop when
 
-- A ticket turns out to be wrong, too big, or blocked by something outside the plan. Add a note under its `## Comments`, leave it `open`, and ask the user.
+- A ticket turns out to be wrong, too big, or blocked by something outside the plan. Any ticket added because of it goes before the real-world tests ticket, which always stays last. Add a note under its `## Comments`, leave it `open`, and ask the user.
 - A check fails and the fix would go beyond the current ticket's scope.
 - Never push or open a pull request unless the user asks.
 
 ## Reply
 
 - **Built:** the tickets completed, each with its commits.
-- **Real-world tests:** each case with pass, fail, or not run, and who ran it.
+- **Real-world tests:** each case with pass, fail, or not run, and who ran it. In every list, the real-world tests ticket comes last.
 - **Checks:** the full check results.
 - **Review:** findings fixed and findings left open, with reasons.
 - **Open:** tickets still open or blocked, and anything unverified.

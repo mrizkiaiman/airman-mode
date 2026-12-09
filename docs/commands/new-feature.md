@@ -106,7 +106,7 @@ At the very end, once per feature, `repo-memory` proposes lessons and taste entr
 
 ## Real-world test cases
 
-Large features end with one extra ticket, always last and blocked by every other ticket. It holds a checklist of cases to run on the real, running app. Unit and integration tests from `tdd` don't count here.
+Large features end with one extra ticket, always last and blocked by every other ticket. When a fix or a new ticket is added later, it takes the test ticket's number and the test ticket moves down, so it stays last in the folder and in every list. It holds a checklist of cases to run on the real, running app. Unit and integration tests from `tdd` don't count here.
 
 Each case says which acceptance criteria it proves. Every AC in the build tickets must be proven by at least one case, except an AC marked `(tdd)`, which only code can show and an automated test proves instead.
 
