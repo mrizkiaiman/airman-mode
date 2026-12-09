@@ -5,10 +5,7 @@
       "title": "Commands",
       "description": "Workflows you start by name. Each one chains focused skills in a fixed order.",
       "skills": [
-        "fix-bug",
-        "new-app",
-        "new-feature",
-        "revamp-page"
+        "new-feature"
       ]
     },
     {
@@ -17,24 +14,20 @@
       "skills": [
         "code-review",
         "codebase-design",
-        "diagnosing-bugs",
         "domain-modeling",
         "grilling",
         "handoff",
         "implement",
         "improve-codebase-architecture",
-        "investigate",
         "no-use-effect",
         "prototype",
         "repo-memory",
-        "retro",
         "setup-airman",
         "shadcn",
         "tdd",
         "to-spec",
         "to-tickets",
         "ui-ux-pro-max",
-        "unslop",
         "wayfinder"
       ]
     },
@@ -44,8 +37,7 @@
       "skills": [
         "elaborate",
         "grill-me",
-        "research",
-        "teach"
+        "research"
       ]
     }
   ]

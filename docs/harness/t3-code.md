@@ -16,7 +16,7 @@ Built-in backends include Claude Code, Codex, Cursor CLI, Kiro CLI, OpenCode, an
 
 ## Start a command
 
-Type `/` or `$` in the composer and pick the command, for example `/fix-bug`, then describe the task.
+Type `/` or `$` in the composer and pick the command, for example `/new-feature`, then describe the task.
 
 ## Project instructions
 

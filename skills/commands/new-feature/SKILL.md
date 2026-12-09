@@ -6,15 +6,29 @@ disable-model-invocation: true
 
 # New feature
 
+## Check setup first
+
+Before anything else, even before reading the request, check that `/setup-airman` has run in this repo. It writes these three files, and this command needs all of them:
+
+- `docs/agents/issue-tracker.md`
+- `docs/agents/glossary-and-decisions.md`
+- `docs/agents/verify.md`
+
+If `docs/agents/` doesn't exist, or any of the three files is missing, stop. Tell the user which files are missing and ask them to run `/setup-airman` first, then run `/new-feature` again. Don't work around a missing file, and don't write it yourself.
+
+`docs/agents/lessons.md`, `docs/agents/taste.md`, `GLOSSARY.md`, and `docs/adr/` are not part of setup. They appear later, when there is something to write, so never flag them as missing.
+
+## The request
+
 Treat the text after `/new-feature` as the feature request. If it is empty, ask what to build and stop.
 
-This command is for new features only. If the request is to fix something that is broken, suggest `/fix-bug` instead. If it is to redesign an existing page without new behavior, suggest `/revamp-page`.
+This command is for new features only. If the request is to fix something that is broken, or to redesign an existing page without new behavior, say this command doesn't cover it and stop.
 
 ## Before you start
 
-- Read `docs/agents/glossary-and-decisions.md` if it exists, and the glossary and ADRs it points to.
+- Read `docs/agents/glossary-and-decisions.md`, and the glossary and ADRs it points to.
 - Read `docs/agents/lessons.md` if it exists. If the feature has UI or user-facing copy, also read `docs/agents/taste.md` if it exists, and follow it.
-- The small path needs `docs/agents/verify.md`. The large path needs `docs/agents/issue-tracker.md`. If the file the chosen path needs is missing, stop and ask the user to run `/setup-airman`.
+- The small path runs its checks from `docs/agents/verify.md`. The large path writes to the tracker in `docs/agents/issue-tracker.md`.
 
 ## 1. Size the work
 

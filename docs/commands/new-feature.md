@@ -10,10 +10,9 @@ Builds a brand-new feature. It first decides whether the work is **small** or **
 
 | Use `/new-feature` for | Use something else for |
 | --- | --- |
-| A new capability: "let users export invoices as CSV" | Something broken: [`/fix-bug`](fix-bug.md) |
-| A new screen, endpoint, or command | A whole new app: [`/new-app`](new-app.md) |
-| A feature you can describe in a few sentences | Tickets that already exist: the [`implement`](../skills.md#implement) skill |
-| | A new look for an existing page: [`/revamp-page`](revamp-page.md) |
+| A new capability: "let users export invoices as CSV" | Tickets that already exist: the [`implement`](../skills.md#implement) skill |
+| A new screen, endpoint, or command | Fixing a bug or restyling a page: not covered yet |
+| A feature you can describe in a few sentences | |
 
 ## Usage
 
@@ -44,7 +43,9 @@ flowchart TD
 
 ### 1. Read repo config
 
-It reads `docs/agents/` and `GLOSSARY.md`, including `lessons.md` and, when the feature has UI or copy, `taste.md`. If a file it needs is missing, it asks you to run [`/setup-airman`](../setup.md).
+First it checks that [`/setup-airman`](../setup.md) has run: `docs/agents/issue-tracker.md`, `glossary-and-decisions.md`, and `verify.md` must all exist. If any is missing, it names the missing files, reminds you to run `/setup-airman`, and stops.
+
+Then it reads `docs/agents/` and `GLOSSARY.md`, including `lessons.md` and, when the feature has UI or copy, `taste.md`.
 
 ### 2. Size the work
 

@@ -96,27 +96,20 @@ To remove one skill, run `npx skills remove <name> --global`.
 
 ## How it works
 
-Pick the command that matches where you are. Small work ends in verified commits. Large work ends in a spec and tickets, which the `implement` skill then builds.
+Start with `/new-feature`. Small work ends in verified commits. Large work ends in a spec and tickets, which the `implement` skill then builds.
 
 ```mermaid
 flowchart LR
-    idea([Idea]) --> newapp["/new-app"]
-    idea --> feature["/new-feature"]
-    bug([Bug]) --> fixbug["/fix-bug"]
-    page([Dated page]) --> revamp["/revamp-page"]
-    newapp --> tickets[("docs/work/<br/>spec + tickets")]
-    feature -- large --> tickets
+    idea([Idea]) --> feature["/new-feature"]
+    feature -- large --> tickets[("docs/work/<br/>spec + tickets")]
     feature -- small --> done([Verified commits])
     tickets --> implement["implement skill"]
     implement --> done
-    revamp -- large --> tickets
-    revamp -- small --> done
-    fixbug --> done
 
     classDef cmd fill:#4f46e5,stroke:#4338ca,color:#ffffff
     classDef state fill:#f59e0b,stroke:#d97706,color:#1f2937
     classDef finish fill:#16a34a,stroke:#15803d,color:#ffffff
-    class newapp,feature,fixbug,revamp,implement cmd
+    class feature,implement cmd
     class tickets state
     class done finish
 ```
@@ -125,21 +118,21 @@ The mental model, the work folder, and the git rules are in [Concepts](docs/conc
 
 ## Commands
 
-Type a command, then describe the task in plain words, for example `/fix-bug checkout fails with a discount code`. Commands run only when you type them.
+> [!IMPORTANT]
+> **Run `/setup-airman` once in each repo before any command.** It records where specs and tickets live, where the glossary and ADRs live, and how to test, typecheck, lint, and run the app. If any of its files are missing, the command stops and reminds you to run it first. See [Set up each repo once](#2-set-up-each-repo-once).
+
+Type a command, then describe the task in plain words, for example `/new-feature let users export invoices as CSV`. Commands run only when you type them.
 
 | Command | What it does | Skills, in order |
 | --- | --- | --- |
 | [`/new-feature`](docs/commands/new-feature.md) | <ul><li>Builds a brand-new feature</li><li>Sizes it first: small or large</li><li>Small: builds it test-first, runs the repo's checks, gets a review</li><li>Large: interviews you, writes a spec, splits it into tickets, then stops</li></ul> | **Small:** `tdd` → `code-review`<br />**Large:** `grilling` + `domain-modeling` → `to-spec` → `to-tickets`<br />**Both:** → `repo-memory` |
-| [`/fix-bug`](docs/commands/fix-bug.md) | <ul><li>Builds a check that fails on the bug before touching code</li><li>Finds the cause with evidence, not guesses</li><li>Commits the failing test, then the smallest fix</li><li>Proves it with the repo's checks and a fresh review</li></ul> | `diagnosing-bugs` → `tdd` → `code-review` → `repo-memory` |
-| [`/new-app`](docs/commands/new-app.md) | <ul><li>Turns an idea into a map of open decisions</li><li>Settles one decision per session</li><li>Adds test, lint, and CI</li><li>Writes the spec and tickets for the first slice</li></ul> | `setup-airman` → `wayfinder` → `grilling` / `prototype` / `research` per decision → `to-spec` → `to-tickets`, with `repo-memory` before every stop |
-| [`/revamp-page`](docs/commands/revamp-page.md) | <ul><li>Redesigns an existing page without losing what it does</li><li>Records before screenshots and a behavior inventory, then locks it in tests</li><li>Picks a direction from three variants or your design</li><li>Small: builds, compares after screenshots, gets a review. Large: spec and tickets</li></ul> | `tdd` → `grilling` → `ui-ux-pro-max` + `prototype` → **Small:** `shadcn` → `code-review` + `ui-ux-pro-max` → `repo-memory`<br />**Large:** `to-spec` → `to-tickets` → `repo-memory`<br />Taste entries are proposed after you pick a variant |
 
 > [!NOTE]
 > When a command writes tickets, build them with the `implement` skill: `/implement docs/work/<slug>`.
 
 ## Skills
 
-Skills do one job each. Commands call them for you, and you can also run any of them on their own by name, for example `/tdd` or `/investigate`. Open a group to see what each skill does.
+Skills do one job each. Commands call them for you, and you can also run any of them on their own by name, for example `/tdd` or `/grilling`. Open a group to see what each skill does.
 
 <details>
 <summary><b>🗺️ Planning</b> · <code>grilling</code> <code>to-spec</code> <code>to-tickets</code> <code>wayfinder</code> <code>domain-modeling</code> <code>prototype</code> <code>research</code></summary>
@@ -147,58 +140,52 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
-| `grilling` | <ul><li>Interviews you in rounds until you agree on a plan</li><li>Every question comes with a recommended answer</li><li>Looks up facts in the code and docs itself</li></ul> | `/new-feature`, `/new-app`, `/revamp-page` |
-| `to-spec` | <ul><li>Turns the conversation into a spec, no new interview</li><li>Covers the problem, solution, user stories, and test seams</li><li>Saves it to the tracker, by default `docs/work/<slug>/spec.md`</li></ul> | `/new-feature`, `/new-app`, `/revamp-page` |
-| `to-tickets` | <ul><li>Splits a spec into thin end-to-end tickets</li><li>Each ticket lists the tickets that block it</li><li>One file per ticket in `docs/work/<slug>/issues/`</li></ul> | `/new-feature`, `/new-app`, `/revamp-page` |
-| `wayfinder` | <ul><li>Plans work too big for one session</li><li>Builds a map of decision tickets: research, prototype, interview, or task</li><li>Settles one ticket per session until the way is clear</li></ul> | `/new-app` |
-| `domain-modeling` | <ul><li>Challenges vague or conflicting terms</li><li>Writes agreed terms to `GLOSSARY.md`</li><li>Records hard-to-reverse decisions as ADRs</li></ul> | `/new-feature`, `/new-app` |
-| `prototype` | <ul><li>Builds throwaway code to answer one design question</li><li>A logic demo for a state model, or switchable UI variants</li><li>Keeps the decision, not the code</li></ul> | `/new-app`, `/revamp-page` |
-| `research` | <ul><li>Reads primary sources: official docs, source code, specs</li><li>Runs in the background</li><li>Saves cited findings to a markdown file</li></ul> | `/new-app` |
+| `grilling` | <ul><li>Interviews you in rounds until you agree on a plan</li><li>Every question comes with a recommended answer</li><li>Looks up facts in the code and docs itself</li></ul> | `/new-feature` |
+| `to-spec` | <ul><li>Turns the conversation into a spec, no new interview</li><li>Covers the problem, solution, user stories, and test seams</li><li>Saves it to the tracker, by default `docs/work/<slug>/spec.md`</li></ul> | `/new-feature` |
+| `to-tickets` | <ul><li>Splits a spec into thin end-to-end tickets</li><li>Each ticket lists the tickets that block it</li><li>One file per ticket in `docs/work/<slug>/issues/`</li></ul> | `/new-feature` |
+| `wayfinder` | <ul><li>Plans work too big for one session</li><li>Builds a map of decision tickets: research, prototype, interview, or task</li><li>Settles one ticket per session until the way is clear</li></ul> | On its own |
+| `domain-modeling` | <ul><li>Challenges vague or conflicting terms</li><li>Writes agreed terms to `GLOSSARY.md`</li><li>Records hard-to-reverse decisions as ADRs</li></ul> | `/new-feature`, `wayfinder`, `improve-codebase-architecture` |
+| `prototype` | <ul><li>Builds throwaway code to answer one design question</li><li>A logic demo for a state model, or switchable UI variants</li><li>Keeps the decision, not the code</li></ul> | `wayfinder` |
+| `research` | <ul><li>Reads primary sources: official docs, source code, specs</li><li>Runs in the background</li><li>Saves cited findings to a markdown file</li></ul> | `wayfinder` |
 
 </details>
 
 <details>
-<summary><b>🛠️ Building</b> · <code>implement</code> <code>tdd</code> <code>diagnosing-bugs</code> <code>investigate</code> <code>code-review</code> <code>codebase-design</code> <code>improve-codebase-architecture</code></summary>
+<summary><b>🛠️ Building</b> · <code>implement</code> <code>tdd</code> <code>code-review</code> <code>codebase-design</code> <code>improve-codebase-architecture</code></summary>
 <br />
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
-| `implement` | <ul><li>Builds tickets in dependency order</li><li>Per ticket: claim, build test-first, check criteria, close, commit</li><li>Ends with the full checks and a fresh-context review</li></ul> | Run it after `/new-feature`, `/new-app`, or `/revamp-page` |
-| `tdd` | <ul><li>One failing test, then only the code to pass it</li><li>Tests only at seams agreed with you up front</li><li>Refactoring waits for the review</li></ul> | `/new-feature`, `/fix-bug`, `/revamp-page`, `implement` |
-| `diagnosing-bugs` | <ul><li>Builds a feedback loop that goes red on the bug</li><li>Reproduces, minimises, and ranks hypotheses</li><li>Instruments, fixes with a regression test, then cleans up</li></ul> | `/fix-bug` |
-| `investigate` | <ul><li>Answers read-only questions about the code</li><li>"How does X work?" or "why is Y built this way?"</li><li>Traces the code and its git history, and cites both</li></ul> | On its own |
-| `code-review` | <ul><li>Reviews a diff in a fresh context</li><li>Checks it against the repo's coding standards</li><li>Checks it against the spec or ticket</li></ul> | `/new-feature`, `/fix-bug`, `/revamp-page`, `implement` |
+| `implement` | <ul><li>Builds tickets in dependency order</li><li>Per ticket: claim, build test-first, check criteria, close, commit</li><li>Ends with the full checks and a fresh-context review</li></ul> | Run it after `/new-feature` |
+| `tdd` | <ul><li>One failing test, then only the code to pass it</li><li>Tests only at seams agreed with you up front</li><li>Refactoring waits for the review</li></ul> | `/new-feature`, `implement` |
+| `code-review` | <ul><li>Reviews a diff in a fresh context</li><li>Checks it against the repo's coding standards</li><li>Checks it against the spec or ticket</li></ul> | `/new-feature`, `implement` |
 | `codebase-design` | <ul><li>Shared vocabulary for designing modules</li><li>Depth, interfaces, seams, and adapters</li><li>Used when the shape of the code is in question</li></ul> | `tdd`, `improve-codebase-architecture` |
 | `improve-codebase-architecture` | <ul><li>Finds shallow modules worth deepening</li><li>Shows them in an HTML report</li><li>Talks you through the one you pick</li></ul> | On its own |
 
 </details>
 
 <details>
-<summary><b>🔁 Sessions</b> · <code>setup-airman</code> <code>handoff</code> <code>retro</code> <code>repo-memory</code></summary>
+<summary><b>🔁 Sessions</b> · <code>handoff</code> <code>repo-memory</code></summary>
 <br />
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
-| `setup-airman` | <ul><li>Configures a repo once</li><li>Where specs, tickets, the glossary, and ADRs live</li><li>The commands to test, typecheck, lint, and run the app</li><li>Pointers to the lessons and taste files</li></ul> | Run it yourself. `/new-app` runs it when it's missing |
 | `handoff` | <ul><li>Prints a copy-paste summary of the session in the chat</li><li>Goal, state, decisions, open questions, and next step</li><li>Paste it as the first message of the next session</li></ul> | On its own |
-| `retro` | <ul><li>Reviews a finished session</li><li>Suggests fixes to the agent's environment, not the prompt</li><li>Prefers checks that enforce themselves over written rules</li></ul> | On its own |
-| `repo-memory` | <ul><li>Keeps `docs/agents/lessons.md`: traps, corrections, and what failed</li><li>Keeps `docs/agents/taste.md`: what you like and reject in UI and copy, with reasons</li><li>Proposes dated entries and writes only the ones you approve</li></ul> | `/new-feature`, `/fix-bug`, `/new-app`, `/revamp-page`, `implement` |
+| `repo-memory` | <ul><li>Keeps `docs/agents/lessons.md`: traps, corrections, and what failed</li><li>Keeps `docs/agents/taste.md`: what you like and reject in UI and copy, with reasons</li><li>Proposes dated entries and writes only the ones you approve</li></ul> | `/new-feature`, `implement` |
 
 </details>
 
 <details>
-<summary><b>✨ Extras</b> · <code>grill-me</code> <code>unslop</code> <code>teach</code> <code>elaborate</code> <code>shadcn</code> <code>ui-ux-pro-max</code> <code>no-use-effect</code></summary>
+<summary><b>✨ Extras</b> · <code>grill-me</code> <code>elaborate</code> <code>shadcn</code> <code>ui-ux-pro-max</code> <code>no-use-effect</code></summary>
 <br />
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
 | `grill-me` | <ul><li>Starts `grilling` on its own</li><li>For an interview without a command around it</li></ul> | On its own |
-| `unslop` | <ul><li>Removes AI-sounding patterns from writing</li><li>Restores a human voice</li></ul> | On its own |
-| `teach` | <ul><li>Teaches a topic across sessions</li><li>Keeps a mission, lessons, references, and progress records</li></ul> | On its own |
 | `elaborate` | <ul><li>Breaks down articles, X/Threads posts, PDFs, or screenshots</li><li>Outputs structured Indonesian summaries with adaptive tables</li></ul> | On its own |
-| `shadcn` | <ul><li>Adds, searches, and fixes shadcn/ui components</li><li>Styles and composes components and registries</li></ul> | `/revamp-page` |
-| `ui-ux-pro-max` | <ul><li>Searchable design database: styles, palettes, font pairings, UX rules</li><li>Used to plan and review interfaces</li></ul> | `/revamp-page` |
-| `no-use-effect` | <ul><li>Replaces direct `useEffect` in React</li><li>Uses derived state, event handlers, `useMemo`, or a data library instead</li></ul> | `/revamp-page` |
+| `shadcn` | <ul><li>Adds, searches, and fixes shadcn/ui components</li><li>Styles and composes components and registries</li></ul> | On its own |
+| `ui-ux-pro-max` | <ul><li>Searchable design database: styles, palettes, font pairings, UX rules</li><li>Used to plan and review interfaces</li></ul> | On its own |
+| `no-use-effect` | <ul><li>Replaces direct `useEffect` in React</li><li>Uses derived state, event handlers, `useMemo`, or a data library instead</li></ul> | On its own |
 
 </details>
 

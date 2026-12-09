@@ -24,7 +24,6 @@ This page records why Airman Mode is shaped the way it is, what was left out on 
 | **Input** | Read from the message, never `$ARGUMENTS` | Only some tools fill in placeholders |
 | **Composition** | Commands call skills, not other commands | Each command stays short and its context stays small |
 | **`/new-feature`** | It sizes the work first. Small work gets built, large work stops at tickets | Small changes don't need a spec, and large ones deserve a human check before any code |
-| **`/revamp-page`** | It writes a behavior inventory and characterization tests before any redesign, and needs before and after screenshots, asking you for them when the tool can't take them | A revamp's main risk is behavior that disappears without anyone noticing, and a screen nobody looked at proves nothing |
 | **Git** | Branch off `main`, commit small verified units, commit a failing test before its fix, and never push without being asked | The history proves the work, and you stay in control of what leaves your machine |
 | **Review** | A fresh context, ideally on a different model | The agent that wrote the code is the worst judge of it |
 | **Repo memory** | `docs/agents/lessons.md` and `docs/agents/taste.md`, one dated line with a reason per entry. `repo-memory` proposes entries at the end of a command and writes only approved ones. Neither file exists until the first approval | Agents stop repeating a repo's mistakes and stop ignoring the user's taste. Approval keeps the files short and true, and the reason lets an agent judge cases the rule didn't foresee |
@@ -74,5 +73,5 @@ These are good ideas that wait for a real need.
 
 Full details are in [Credits](credits.md).
 
-- **[Matt Pocock's skills](https://github.com/mattpocock/skills).** Per-repo setup, the spec and ticket flow, `diagnosing-bugs`, `wayfinder`, `domain-modeling`, and the hard-versus-soft dependency rule for config.
+- **[Matt Pocock's skills](https://github.com/mattpocock/skills).** Per-repo setup, the spec and ticket flow, `wayfinder`, `domain-modeling`, and the hard-versus-soft dependency rule for config.
 - **[poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack).** Playbooks as named workflows, the "prove it works" bar, tool adapters, and descriptions that keep a mode from starting on its own.

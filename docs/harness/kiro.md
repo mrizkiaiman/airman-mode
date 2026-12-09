@@ -29,7 +29,7 @@ The default agent loads every installed skill. A **custom agent** loads only the
 
 ## Start a command
 
-Type `/fix-bug` in the IDE or the CLI.
+Type `/new-feature` in the IDE or the CLI.
 
 ## Project instructions
 

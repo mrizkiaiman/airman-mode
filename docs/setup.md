@@ -149,14 +149,11 @@ These are examples. Setup fills in what it finds in your repo.
 
 ## Which commands need which file
 
-A command that **needs** a file stops and asks you to run `/setup-airman` if the file is missing. A command that **uses** a file works without it, with less precise results.
+`/new-feature` checks for all three setup files before it starts, and stops with a reminder to run `/setup-airman` if any is missing. A skill that **needs** a file stops and asks you to run `/setup-airman` if the file is missing. Anything that **uses** a file works without it, with less precise results.
 
 | | `issue-tracker.md` | `glossary-and-decisions.md` | `verify.md` | `lessons.md` | `taste.md` |
 | --- | --- | --- | --- | --- | --- |
-| `/new-feature` | Needs (large path) | Uses | Needs (small path) | Uses, proposes | Uses for UI or copy, proposes |
-| `/fix-bug` | — | Uses | Needs | Uses, proposes | — |
-| `/new-app` | Needs | Uses | Creates or updates | Uses, proposes | Uses, proposes |
-| `/revamp-page` | Needs (large path) | Uses | Needs | Uses, proposes | Uses, proposes |
+| `/new-feature` | Needs | Needs | Needs | Uses, proposes | Uses for UI or copy, proposes |
 | `implement` skill | Needs | Uses | Needs | Uses, proposes | Uses for UI or copy, proposes |
 | `code-review` skill | Needs | — | — | Uses | Uses for UI or copy |
 

@@ -45,20 +45,20 @@ The skills CLI looks up to three folder levels below `skills/`, so `skills/comma
 
 ```markdown
 ---
-name: fix-bug
-description: Command. Run only when the user types /fix-bug. Diagnoses a bug with a feedback loop, lands the smallest evidence-backed fix, and proves it.
+name: <name>
+description: Command. Run only when the user types /<name>. <What it does, in one sentence.>
 disable-model-invocation: true
 ---
 
-# Fix bug
+# <Title>
 
-Treat the text after `/fix-bug` as the bug report. If it is empty, ask for the symptom.
+Treat the text after `/<name>` as the request. If it is empty, ask for it.
 
-Read `docs/agents/verify.md`. If it is missing, stop and ask the user to run `/setup-airman`.
+Check that `docs/agents/issue-tracker.md`, `docs/agents/glossary-and-decisions.md`, and `docs/agents/verify.md` exist. If any is missing, stop, name it, and ask the user to run `/setup-airman` first.
 
 ## Steps
 
-1. Call the `diagnosing-bugs` skill for phases 1–4.
+1. Call the `<skill>` skill for ...
 2. ...
 
 ## Stop when
@@ -67,7 +67,7 @@ Read `docs/agents/verify.md`. If it is missing, stop and ask the user to run `/s
 
 ## Reply
 
-What broke, the root cause, the fix, and the failing-then-passing loop output.
+What was done, and the proof that it works.
 
 Source: <URL of the original, if adapted>
 ```
@@ -76,11 +76,11 @@ Source: <URL of the original, if adapted>
 
 ```markdown
 ---
-name: investigate
-description: Answer a read-only question about how code works or why it was built this way. Use when the user asks "how does X work", "why is Y like this", or "are we sure".
+name: <name>
+description: <What it does.> Use when <the requests or phrases that should trigger it>.
 ---
 
-# Investigate
+# <Title>
 
 ...
 ```

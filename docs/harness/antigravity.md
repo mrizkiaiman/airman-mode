@@ -17,7 +17,7 @@ The older `.agent/skills/` folder still works. The CLI also reads `~/.gemini/ant
 
 ## Start a command
 
-Type `/fix-bug` in the App or the CLI. The CLI turns each skill into a slash command. The docs don't say whether the IDE does the same.
+Type `/new-feature` in the App or the CLI. The CLI turns each skill into a slash command. The docs don't say whether the IDE does the same.
 
 Workflows (`.agents/workflows/`) are deprecated in favor of skills. Airman Mode doesn't use them.
 

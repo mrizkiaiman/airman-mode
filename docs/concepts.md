@@ -12,18 +12,11 @@ Airman Mode rests on five ideas. Each section covers one.
 
 ```mermaid
 flowchart LR
-    idea([Idea]) --> newapp["/new-app"]
-    idea --> feature["/new-feature"]
-    bug([Bug]) --> fixbug["/fix-bug"]
-    page([Dated page]) --> revamp["/revamp-page"]
-    newapp --> tickets[("docs/work/<br/>spec + tickets")]
-    feature -- large --> tickets
+    idea([Idea]) --> feature["/new-feature"]
+    feature -- large --> tickets[("docs/work/<br/>spec + tickets")]
     feature -- small --> done([Verified commits])
     tickets --> implement["implement skill"]
     implement --> done
-    revamp -- large --> tickets
-    revamp -- small --> done
-    fixbug --> done
 ```
 
 ## Commands and skills
@@ -33,7 +26,7 @@ Airman Mode has two kinds of `SKILL.md`. Both live in this repo and both install
 | | Command | Skill |
 | --- | --- | --- |
 | **Job** | Runs a whole workflow by calling skills in a fixed order | Does one thing well |
-| **Examples** | `/new-feature`, `/fix-bug`, `/new-app`, `/revamp-page` | `tdd`, `to-spec`, `implement` |
+| **Examples** | `/new-feature` | `tdd`, `to-spec`, `implement` |
 | **Who starts it** | You, by typing its name | You, a command, or the agent |
 | **Calls** | Skills only, never another command | Sometimes other skills |
 | **Lives in** | `skills/commands/<name>/` | `skills/<name>/` |
@@ -44,7 +37,6 @@ Installed skills are flat, so your tool's `/` menu shows commands and skills sid
 
 ```text
 /new-feature Command. Run only when the user types /new-feature. Builds a new feature.
-/fix-bug     Command. Run only when the user types /fix-bug. Diagnoses and fixes a bug.
 /tdd         Test-driven development with a red-green-refactor loop.
 /to-spec     Turn the conversation into a spec.
 ```
@@ -57,16 +49,16 @@ Commands need to know a few things about each repo. `/setup-airman` writes them 
 
 | File | Answers | Used by |
 | --- | --- | --- |
-| `issue-tracker.md` | Where do specs and tickets live, and how do I create and read them? | `/new-feature`, `/new-app`, `/revamp-page`, `implement`, `to-spec`, `to-tickets` |
+| `issue-tracker.md` | Where do specs and tickets live, and how do I create and read them? | `/new-feature`, `implement`, `to-spec`, `to-tickets` |
 | `glossary-and-decisions.md` | Where are the glossary and ADRs, and how should I use them? | Every command that explores code |
-| `verify.md` | How do I test, typecheck, lint, and run this app? | `/fix-bug`, `/new-feature`, `/revamp-page`, `implement` |
+| `verify.md` | How do I test, typecheck, lint, and run this app? | `/new-feature`, `implement` |
 
 Two more files grow over time instead of being written once. The `repo-memory` skill creates them the first time you approve an entry:
 
 | File | Answers | Used by |
 | --- | --- | --- |
 | `lessons.md` | What traps, corrections, and failed approaches has this repo taught us? | Every command, `implement`, `code-review` |
-| `taste.md` | What does the user like and reject in UI and copy, and why? | `/revamp-page`, plus `/new-feature`, `implement`, and `code-review` when the work touches UI or copy |
+| `taste.md` | What does the user like and reject in UI and copy, and why? | `/new-feature`, `implement`, and `code-review` when the work touches UI or copy |
 
 Every entry is one dated line with a reason. At the end of a command, `repo-memory` proposes a few entries and writes only the ones you approve, so the files stay short and true.
 
@@ -80,7 +72,7 @@ Specs, tickets, and maps are plain markdown files, committed to the repo. Every 
 docs/work/
 └── invoice-csv-export/
     ├── spec.md              # what and why, written by to-spec
-    ├── map.md               # only for /new-app: destination and decisions so far
+    ├── map.md               # only for wayfinder: destination and decisions so far
     └── issues/
         ├── 01-export-endpoint.md
         ├── 02-csv-serializer.md
@@ -116,7 +108,7 @@ The **frontier** is every open ticket whose blockers are all done. The `implemen
 
 "It compiles" and "the agent says it works" don't count as done. Airman Mode asks for evidence at three points:
 
-1. **Before a fix.** `/fix-bug` builds a check that fails on the bug before it changes any code. Without a failing check, you can't show the fix fixed anything.
+1. **Before the code.** `/new-feature` writes a failing test (`tdd`) before the code that passes it. Without a failing check, you can't show the code does anything.
 2. **Before a commit.** Commands run the commands in `verify.md`, and check the change on the real surface (the page, the endpoint, the CLI) when there is one.
 3. **Before you trust it.** Review runs in a **fresh context**: an agent that did not write the code reads the diff and the spec. A different model is better still. Your tool guide explains how to do that in your tool.
 
@@ -124,7 +116,6 @@ The **frontier** is every open ticket whose blockers are all done. The `implemen
 
 - If you're on `main`, commands create a branch first.
 - They commit in small units, each one verified before the next.
-- `/fix-bug` commits the failing test before the fix, so the history shows the bug and then its cure.
 - They never push or open a pull request unless you ask.
 
 ## Moving between tools and sessions

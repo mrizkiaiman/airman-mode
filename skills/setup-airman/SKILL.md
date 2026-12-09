@@ -113,7 +113,7 @@ Don't create `GLOSSARY.md`, `docs/adr/`, `docs/work/`, `docs/agents/lessons.md`,
 
 ## 5. Done
 
-Tell the user setup is complete and which commands and skills now read these files: `/new-feature`, `/fix-bug`, `/new-app`, `/revamp-page`, and `implement`. Say that the `repo-memory` skill proposes lessons and taste entries at the end of those commands, and writes only the ones they approve. Say they can edit `docs/agents/*.md` by hand, and only need to re-run this skill to switch trackers or check for drift.
+Tell the user setup is complete and which commands and skills now read these files: `/new-feature` and `implement`. Say that the `repo-memory` skill proposes lessons and taste entries at the end of those commands, and writes only the ones they approve. Say they can edit `docs/agents/*.md` by hand, and only need to re-run this skill to switch trackers or check for drift.
 
 ---
 

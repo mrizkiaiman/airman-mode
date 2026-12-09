@@ -31,9 +31,6 @@ poteto's pstack gave Airman Mode its rigor and its idea of named workflows:
 | --- | --- | --- |
 | **Commands** | | |
 | `/new-feature` | poteto's [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), plus Matt's [`to-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec) and [`to-tickets`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets) | MIT |
-| `/fix-bug` | Matt's [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs), plus poteto's [bug-fix playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md) | MIT |
-| `/new-app` | Matt's [`wayfinder`](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder) and [`retro`](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), plus poteto's [multi-phase plan playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) | MIT |
-| `/revamp-page` | Matt's [`prototype`](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype), plus poteto's [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md) | MIT |
 | **Skills** | | |
 | `implement` | Matt's [`implement`](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement) and [`implement-spec`](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement-spec) | MIT |
 | `setup-airman` | Matt's [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills) | MIT |
@@ -44,18 +41,14 @@ poteto's pstack gave Airman Mode its rigor and its idea of named workflows:
 | `prototype` | Matt's [`prototype`](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype) | MIT |
 | `research` | Matt's [`research`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) | MIT |
 | `tdd` | Matt's [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) | MIT |
-| `diagnosing-bugs` | Matt's [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) | MIT |
-| `investigate` | poteto's [investigation playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/investigation.md) and [`why`](https://github.com/cursor/plugins/tree/main/pstack/skills/why) | MIT |
 | `code-review` | Matt's [`code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) | MIT |
 | `improve-codebase-architecture` | Matt's [`improve-codebase-architecture`](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture) | MIT |
 | `codebase-design` | Matt's [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) | MIT |
 | `handoff` | Matt's [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | MIT |
-| `retro` | Matt's [`retro`](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), plus poteto's [`correct`](https://github.com/cursor/plugins/tree/main/pstack/skills/correct) | MIT |
-| `teach` | Matt's [`teach`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) | MIT |
 
 Each adapted `SKILL.md` names its source at the bottom. The changes are mostly the same everywhere: point to `/setup-airman` and `docs/agents/`, keep tickets in `docs/work/`, and remove tool-specific wording.
 
-`unslop`, `shadcn`, `ui-ux-pro-max`, and `no-use-effect` don't come from either project. See each skill's folder for its background.
+`shadcn`, `ui-ux-pro-max`, and `no-use-effect` don't come from either project. See each skill's folder for its background.
 
 `repo-memory` is new. Its lessons file, taste file, and propose-then-approve loop are based on Greg Isenberg's [How to get dangerously good with AI agents](https://x.com/gregisenberg/status/2128546860163879229), scoped to one repo.
 
