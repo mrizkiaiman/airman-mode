@@ -28,30 +28,32 @@ Type `/new-feature`, say what you want in plain words, and get back verified com
 
 ## Getting started
 
+Three steps: install once, set up each repo once, then build.
+
 You need Node.js (for `npx`), a git repository, and an agent that supports [Agent Skills](https://agentskills.io).
 
 ### 1. Install
 
-Each option installs `/new-feature` together with every skill it calls.
-
-**Any agent**, with the [skills CLI](https://github.com/vercel-labs/skills):
-
 ```bash
-npx skills add mrizkiaiman/airman-mode -g -s new-feature -s setup-airman -s grilling -s domain-modeling -s to-spec -s to-tickets -s tdd -s codebase-design -s code-review -s implement -s repo-memory
+npx skills add mrizkiaiman/airman-mode -g -s setup-airman -s new-feature -s grilling -s domain-modeling -s to-spec -s to-tickets -s tdd -s codebase-design -s code-review -s implement -s repo-memory
 ```
 
-Add `-a claude-code -a codex -a cursor` to pick agents up front, or use `--skill '*'` to install every skill in this repo.
+This installs the core set: `/setup-airman`, `/new-feature`, and every skill they call. Add `-a claude-code -a codex -a cursor` to pick agents up front, or use `--skill '*'` to install every skill in this repo.
 
-**Claude Code plugin:**
+<details>
+<summary>Install as a plugin instead (Claude Code, Codex, Antigravity)</summary>
+<br />
+
+**Claude Code:**
 
 ```text
 /plugin marketplace add mrizkiaiman/airman-mode
 /plugin install airman@airman-mode
 ```
 
-Plugin skills are namespaced, so the command shows up as `/airman:new-feature`.
+Plugin skills are namespaced, so the commands show up as `/airman:setup-airman` and `/airman:new-feature`.
 
-**Codex plugin:**
+**Codex:**
 
 ```bash
 codex plugin marketplace add mrizkiaiman/airman-mode
@@ -59,7 +61,7 @@ codex plugin marketplace add mrizkiaiman/airman-mode
 
 Then install **Airman Mode** from the plugin directory in Codex.
 
-**Antigravity plugin:**
+**Antigravity:**
 
 ```bash
 agy plugin install https://github.com/mrizkiaiman/airman-mode
@@ -67,7 +69,12 @@ agy plugin install https://github.com/mrizkiaiman/airman-mode
 
 The Codex and Antigravity plugins install every skill in this repo.
 
+</details>
+
 ### 2. Set up each repo once
+
+> [!IMPORTANT]
+> Required before any command. Without it, `/new-feature` stops and asks you to run this first.
 
 Open your agent in the project and run:
 
@@ -77,7 +84,15 @@ Open your agent in the project and run:
 
 It reads the repo, asks where tickets live and how to test and run the app, then writes `docs/agents/` and a short block in `AGENTS.md`. See [Repo setup](docs/setup.md).
 
-### 3. Keep it current
+### 3. Build a feature
+
+```text
+/new-feature let users export invoices as CSV
+```
+
+It sizes the work, then either builds it test-first or plans it into a spec and tickets. See [`/new-feature`](docs/commands/new-feature.md).
+
+### 4. Keep it current
 
 ```bash
 npx skills update
