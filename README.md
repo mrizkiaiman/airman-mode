@@ -118,32 +118,46 @@ The mental model, the work folder, and the git rules are in [Concepts](docs/conc
 > [!IMPORTANT]
 > **Run `/setup-airman` once in each repo before any command.** It records where specs and tickets live, where the glossary and ADRs live, and how to test, typecheck, lint, and run the app. If any of its files are missing, the command stops and reminds you to run it first. See [Set up each repo once](#2-set-up-each-repo-once).
 
-Type a command, then describe the task in plain words. Commands run only when you type them.
+Type a command, then describe the task in plain words. Commands run only when you type them. 👤 marks where you step in.
 
-### [`/new-feature`](docs/commands/new-feature.md)
+<table>
+<thead>
+<tr><th>Command</th><th>Size</th><th>Flow</th></tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="3" valign="top"><a href="docs/commands/new-feature.md"><code>/new-feature</code></a><br /><br />Builds a brand-new feature. Reads your code first, then picks a size.</td>
+<td valign="top"><b>Small</b><br />One or two files, an obvious approach</td>
+<td><ol>
+<li><b>Build</b> with <code>tdd</code>: a failing test first, then only the code to pass it</li>
+<li><b>Review</b> with <code>code-review</code>: a fresh context checks the diff against your standards and your request, and fixes the clear findings</li>
+</ol></td>
+</tr>
+<tr>
+<td valign="top"><b>Medium</b><br />More files, still a clear approach, fits in one session</td>
+<td><ol>
+<li><b>Plan</b> in the chat: the shape, the steps, and what must be proven. 👤 You approve it once.</li>
+<li><b>Build</b> with <code>tdd</code>, step by step</li>
+<li><b>Review</b> with <code>code-review</code></li>
+<li><b>Real-world tests</b>: each "must prove" line becomes steps, run on the running app by the agent or 👤 you</li>
+</ol></td>
+</tr>
+<tr>
+<td valign="top"><b>Large</b><br />A new data model or interface, a real design choice, or more than one session</td>
+<td><ol>
+<li><b>Interview</b> with <code>grilling</code> until 👤 you agree on what to build. <code>domain-modeling</code> records new terms and hard-to-reverse decisions.</li>
+<li><b>Spec</b> with <code>to-spec</code>: <code>docs/work/&lt;slug&gt;/spec.md</code>, including where it gets tested</li>
+<li><b>Tickets</b> with <code>to-tickets</code>: end-to-end tickets with blocking edges, plus a last ticket listing what must be proven</li>
+<li><b>One review</b>: 👤 you approve spec, tickets, and test list together, then build now or later</li>
+<li><b>Build</b> with <code>implement</code>: ticket by ticket, each test-first with <code>tdd</code>, then the full checks</li>
+<li><b>Real-world tests</b>: the "must prove" list becomes steps, run by the agent or 👤 you. Failures become fix tickets.</li>
+<li><b>Review</b> with <code>code-review</code></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
 
-Builds a brand-new feature. It reads your code first, then picks a size:
-
-| Size | When | Flow |
-| --- | --- | --- |
-| **Small** | One or two files, an obvious approach | Build → review |
-| **Medium** | More files, still a clear approach, fits in one session | Plan you approve → build → review → real-world tests |
-| **Large** | A new data model or interface, a real design choice, or more than one session | Interview → spec and tickets → one review → build → real-world tests → review |
-
-What each skill does along the way:
-
-| Step | Skill | Its role | Small | Medium | Large |
-| --- | --- | --- | :-: | :-: | :-: |
-| Interview | `grilling` | Asks you questions, each with a recommended answer, until you agree on what to build | | | ● |
-| Interview | `domain-modeling` | Writes new terms to `GLOSSARY.md` and hard-to-reverse decisions to ADRs | | | ● |
-| Plan | `to-spec` | Turns the interview into `spec.md`, including where the feature gets tested | | | ● |
-| Plan | `to-tickets` | Splits the spec into end-to-end tickets with blocking edges, plus a last ticket listing what must be proven | | | ● |
-| Build | `implement` | Builds the tickets in order, runs the checks, then expands and runs the real-world test cases | | | ● |
-| Build | `tdd` | Writes a failing test first, then only the code to pass it, where a cheap test path exists | ● | ● | ● |
-| Review | `code-review` | Checks the diff in a fresh context against your standards and your request, and fixes the clear findings | ● | ● | ● |
-| Remember | `repo-memory` | Proposes lessons and taste notes, and keeps only the ones you approve | ● | ● | ● |
-
-You step in at the medium plan, the interview and the one plan review on large work, and the real-world test cases when you run them yourself. Large work asks "build now?" after the review. Say later, and build it any time with `/implement docs/work/<slug>`.
+Every command ends with `repo-memory`: it proposes lessons and taste notes, and 👤 you keep the ones you want. To build a large feature later, run `/implement docs/work/<slug>`.
 
 ## Skills
 
