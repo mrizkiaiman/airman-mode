@@ -1,0 +1,46 @@
+<style>
+.tb button.row{display:grid;grid-template-columns:38px minmax(0,1fr) 112px 58px 58px;gap:10px;align-items:center;width:100%;height:auto;padding:9px 12px;border:0;border-top:0.5px solid var(--border);border-radius:0;background:transparent;text-align:left;font-size:14px;color:var(--text-primary)}
+.tb button.row:hover{background:var(--fill-ghost-hover)}
+.tb .n{font-family:var(--font-mono);font-size:13px;color:var(--text-secondary)}
+.tb .m{font-size:12px;color:var(--text-secondary)}
+.tb .d{display:inline-flex;gap:3px}.tb .d i{width:12px;height:6px;border-radius:3px;background:var(--border-strong)}
+.tb .imp i.on{background:var(--fill-accent)}.tb .eff i.on{background:var(--text-secondary)}
+.tb .tag{font-size:12px;padding:2px 8px;border-radius:var(--radius);justify-self:start;white-space:nowrap}
+.tb .g{border:0.5px solid var(--border);border-radius:12px;overflow:hidden;margin-top:12px;background:var(--surface-2)}
+.tb .pick{height:auto;padding:12px 14px;border-radius:12px;background:var(--surface-2);text-align:left;display:flex;flex-direction:column;gap:4px;align-items:flex-start;justify-content:flex-start;white-space:normal}
+</style>
+<div class="tb" style="padding:1rem 0">
+<h2 class="sr-only">Open tickets with suggested order, impact, and effort</h2>
+<div id="picks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px">
+<button id="all">All</button><button id="ready">Ready now</button>
+<span class="m" style="margin-left:auto;display:inline-flex;gap:12px"><span>Impact <span class="d imp"><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span>Effort <span class="d eff"><i class="on"></i><i class="on"></i><i class="on"></i></span></span></span>
+</div>
+<div id="groups"></div>
+</div>
+<script>
+const picks=__PICKS__;
+const groups=__GROUPS__;
+const $=id=>document.getElementById(id);
+const el=(t,c,x,s)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(s)e.style.cssText=s;return e};
+const dots=(n,c,l)=>{const s=el("span","d "+c);s.setAttribute("role","img");s.setAttribute("aria-label",l+" "+n+" of 3");for(let i=0;i<3;i++)s.append(el("i",i<n?"on":""));return s};
+const go=n=>sendPrompt("Work on "+n);
+picks.forEach(([icon,label,n,title,why],i)=>{
+const b=el("button","pick",null,i?"":"border:2px solid var(--fill-accent)"),h=el("span","m"),ic=el("i","ti "+icon,null,"font-size:16px;vertical-align:-2px;margin-right:6px");
+ic.setAttribute("aria-hidden","true");h.append(ic,label);
+b.append(h,el("span",null,n+" · "+title,"font-size:15px;font-weight:500"),el("span","m",why));b.onclick=()=>go(n);$("picks").append(b)});
+const draw=ready=>{
+$("all").setAttribute("aria-pressed",!ready);$("ready").setAttribute("aria-pressed",ready);
+$("all").style.background=ready?"":"var(--fill-ghost-selected)";$("ready").style.background=ready?"var(--fill-ghost-selected)":"";
+$("groups").replaceChildren();
+groups.forEach(([n,title,project,rows])=>{
+const list=rows.filter(r=>!ready||!r[4]);if(!list.length)return;
+const g=el("div","g"),h=el("div",null,null,"display:flex;align-items:baseline;gap:10px;padding:11px 12px");
+h.append(el("span","n",n),el("span",null,title,"font-weight:500;font-size:15px"),el("span","m",project+(rows.length>1?" · "+rows.length+" tickets":""),"margin-left:auto"));g.append(h);
+list.forEach(([rn,text,impact,effort,wait])=>{
+const r=el("button","row");
+r.append(el("span","n",rn),el("span",null,text,wait?"color:var(--text-secondary)":""),el("span","tag",wait||"Ready",wait?"color:var(--text-secondary);background:var(--bg-neutral)":"color:var(--text-success);background:var(--bg-success)"),dots(impact,"imp","Impact"),dots(effort,"eff","Effort"));
+r.onclick=()=>go(rn);g.append(r)});
+$("groups").append(g)})};
+$("all").onclick=()=>draw(false);$("ready").onclick=()=>draw(true);draw(false);
+</script>

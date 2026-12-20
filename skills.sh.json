@@ -39,6 +39,15 @@
         "grill-me",
         "research"
       ]
+    },
+    {
+      "title": "Integrations",
+      "description": "Skills for external tools and MCP servers.",
+      "skills": [
+        "reflect-tickets",
+        "reflect-new-ticket",
+        "reflect-ideation"
+      ]
     }
   ]
 }

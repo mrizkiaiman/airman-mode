@@ -46,6 +46,17 @@
         "./skills/research"
       ],
       "strict": false
+    },
+    {
+      "name": "integrations",
+      "description": "Skills for external tools and MCP servers.",
+      "source": "./",
+      "skills": [
+        "./skills/reflect-tickets",
+        "./skills/reflect-new-ticket",
+        "./skills/reflect-ideation"
+      ],
+      "strict": false
     }
   ]
 }
