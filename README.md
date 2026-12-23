@@ -219,16 +219,17 @@ Skills do one job each. Commands call them for you, and you can also run any of 
 </details>
 
 <details>
-<summary><b>🔌 Integrations</b> · <code>reflect-tickets</code> <code>reflect-new-ticket</code> <code>reflect-ideation</code></summary>
+<summary><b>🔌 Integrations</b> · <code>reflect-tickets</code> <code>reflect-new-ticket</code> <code>reflect-ideation</code> <code>reflect-newyear-goals</code></summary>
 <br />
 
-Skills wired to external tools and MCP servers. The `reflect-*` skills require a connected Reflect MCP server (`list_tickets`, `create_ticket`, `update_ticket`).
+Skills wired to external tools and MCP servers. The `reflect-*` skills require a connected Reflect MCP server (`list_tickets`, `create_ticket`, `update_ticket`; `reflect-newyear-goals` uses the goal and habit tools instead).
 
 | Skill | What it does | Used by |
 | --- | --- | --- |
 | `reflect-tickets` | <ul><li>Lists open Reflect tickets with hierarchical numbering (`2`, `2.1`)</li><li>Scores impact and effort, recommends what to tackle first</li><li>Starts work directly when you pick a number</li></ul> | On its own |
 | `reflect-new-ticket` | <ul><li>Turns raw bugs, notes, screenshots, or a `spec.md` into structured Reflect tickets</li><li>Drafts and confirms title format before creating anything</li><li>Creates parent and child tickets in dependency order</li></ul> | On its own |
 | `reflect-ideation` | <ul><li>Takes a raw idea to `docs/work/<slug>/spec.md` and Reflect tickets in one flow</li><li>Grills first if the idea is vague, stops for approval before creating tickets</li><li>Requires `grilling` and `to-spec`</li></ul> | On its own |
+| `reflect-newyear-goals` | <ul><li>Interviews you one question at a time: the year, each goal, months, then habits</li><li>Writes goals and habits to Reflect only after you approve the recap</li><li>Also runs the monthly goal review</li></ul> | On its own |
 
 </details>
 

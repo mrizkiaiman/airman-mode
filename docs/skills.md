@@ -10,6 +10,7 @@ Skills do one job each. [Commands](../README.md#commands) chain them into workfl
 | [Sessions](#sessions) | `handoff`, `repo-memory` |
 | [Writing](#writing) | `elaborate` |
 | [Frontend](#frontend) | `shadcn`, `ui-ux-pro-max`, `no-use-effect` |
+| [Integrations](#integrations) | `reflect-newyear-goals` |
 
 ## Which skills `/new-feature` uses
 
@@ -161,3 +162,11 @@ A searchable design database of styles, palettes, font pairings, UX guidelines, 
 Enforces a no-direct-`useEffect` rule in React. It suggests derived state, event handlers, `useMemo`, `useSyncExternalStore`, data-fetching libraries, or key-based resets instead.
 
 **Use when** writing React or React Native · **Run** automatically · **Background** [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect)
+
+## Integrations
+
+### reflect-newyear-goals
+
+Interviews you one question at a time to set yearly goals, monthly goals, and habits. It writes them to Reflect only after you approve the recap, and it also runs the monthly goal review.
+
+**Use when** you plan a year or review a month · **Requires** a connected Reflect MCP server · **Run** on its own · **Source** method from [Widhi Arianto](https://widhiarianto.com/bagaimana-cara-set-goals-di-2027)
