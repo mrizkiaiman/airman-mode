@@ -96,7 +96,7 @@ Naming a ticket number means the user has instructed you to work on it. Do not a
 
 ## Closing tickets
 
-- Follow the repo's rules on when to close tickets. For Reflect: once fixes are on `main`, call `complete_ticket`, then send one `send_inbox_report` for the batch.
+- Follow the repo's rules on when to close tickets. For Reflect: once fixes are on `main`, call `complete_ticket`, then send one `send_inbox_report` for the batch, then run the `repo-memory` skill once for the batch and write only the entries the user approves.
 - Close a parent ticket only after all its children are completed.
 
 ## Rules
